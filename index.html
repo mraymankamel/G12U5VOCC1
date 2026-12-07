@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Theme Name: Titan Copper (Titanium V.Max V4 - Clean Result Edition) -->
+    <title>🌟 التحدي الأكبر 🚀</title>
+
+    <meta property="og:title" content="🌟 التحدي الأكبر 🚀">
+    <meta property="og:description" content="تحدي استثنائي مصمم لقياس تركيزك الحقيقي وقوة ملاحظتك في أدق التفاصيل تحت الضغط. هل تقبل التحدي؟">
+    <meta property="og:image" content="https://dummyimage.com/1200x630/0B0705/FB923C.png&text=Elite+Challenge">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js" async></script>
+    
+    <style>
+        /* ========================================================
+           💎 UI THEME: Titan Copper (Titanium V.Max V4)
+           ======================================================== */
+        :root {
+            --bg-dark: #0B0705;
+            --glass-bg: rgba(28, 18, 13, 0.84);
+            --glass-border: rgba(251, 146, 60, 0.28);
+            --text-main: #FFF7ED;
+            --text-muted: #A8A29E;
+            --q-font-size: 22px;
+            --error-color: #FB7185;
+            --success-color: #10B981;
+            --accent: #FB923C;
+            --accent-glow: rgba(251, 146, 60, 0.44);
+            --card-bg: rgba(44, 28, 20, 0.64);
+            --input-bg: rgba(11, 7, 5, 0.88);
+        }
+
+        /* 🌈 Dynamic Chroma Shifts (5 Worlds) */
+        body.theme-1 { --accent: #FB923C; --accent-glow: rgba(251, 146, 60, 0.44); }
+        body.theme-2 { --accent: #FBBF24; --accent-glow: rgba(251, 191, 36, 0.44); }
+        body.theme-3 { --accent: #2DD4BF; --accent-glow: rgba(45, 212, 191, 0.44); }
+        body.theme-4 { --accent: #38BDF8; --accent-glow: rgba(56, 189, 248, 0.44); }
+        body.theme-5 { --accent: #F472B6; --accent-glow: rgba(244, 114, 182, 0.44); }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body, .main-container, .review-item, .explanation-box, .print-options-grid, .glass-panel, .accent-text, .btn, .timer-box, .badge-award { 
+            -webkit-user-select: none !important; 
+            -moz-user-select: none !important; 
+            -ms-user-select: none !important; 
+            user-select: none !important; 
+            transition: 0.5s ease;
+        }
+        input#studentName { 
+            -webkit-user-select: auto !important; 
+            -moz-user-select: auto !important; 
+            -ms-user-select: auto !important; 
+            user-select: auto !important; 
+            pointer-events: auto !important;
+        }
+
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding: 20px 10px; overflow-x: hidden; }
+
+        .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 40px 40px; }
+        .bg-orb { position: fixed; top: -12%; left: 50%; transform: translateX(-50%); width: 70vw; height: 70vw; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); z-index: 0; filter: blur(140px); pointer-events: none; }
+
+        .main-container { width: 100%; max-width: 850px; margin: 0 auto; background: var(--glass-bg); backdrop-filter: blur(25px); border-radius: 24px; border: 1px solid var(--glass-border); box-shadow: 0 0 50px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.06); display: flex; flex-direction: column; position: relative; z-index: 10; }
+
+        .shake-active { animation: shakeAlert 0.4s both; }
+        @keyframes shakeAlert { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-6px); } }
+
+        header { padding: 75px 20px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.06); position: relative; }
+        
+        .top-bar-controls { position: absolute; top: 20px; left: 0; width: 100%; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; z-index: 20; direction: ltr !important; }
+        .left-controls, .right-controls, .time-controls, .eye-care-controls { display: flex; align-items: center; gap: 8px; }
+        
+        header img { 
+            width: 115px; height: 115px; object-fit: contain; 
+            background-color: #FFFFFF !important; padding: 6px; 
+            border-radius: 50%; border: 3px solid var(--accent); 
+            box-shadow: 0 0 28px var(--accent-glow); 
+            cursor: pointer; flex-shrink: 0; aspect-ratio: 1/1; 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            -webkit-user-select: none !important; user-select: none !important;
+        }
+        header img:hover { transform: scale(1.08) rotate(5deg); }
+
+        header h1 { font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 900; margin: 10px 0 0; direction: ltr; text-shadow: 0 2px 10px rgba(0,0,0,0.8); color: #FFF; }
+        header .job-title { font-size: 15px; font-weight: 800; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; direction: ltr; }
+        header .slogan { font-family: 'Outfit', sans-serif; font-size: 16px; font-style: italic; color: var(--accent); margin: 5px 0 10px 0; direction: ltr; unicode-bidi: isolate; text-shadow: 0 0 15px var(--accent-glow); }
+        .vip-phone { background: linear-gradient(135deg, var(--accent), #1C120D); color: #FFF; font-family: 'Outfit', sans-serif; padding: 8px 28px; border-radius: 30px; font-weight: 900; font-size: 16px; letter-spacing: 2px; box-shadow: 0 0 20px var(--accent-glow); direction: ltr; border: 1px solid rgba(255,255,255,0.12); margin-top: 5px; }
+
+        .timer-box { background: var(--input-bg); color: var(--accent); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 0 16px; height: 44px; display: flex; align-items: center; font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.8); letter-spacing: 1px; }
+        .time-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; animation: blink 1s infinite; box-shadow: 0 0 10px var(--accent); }
+        .timer-box.danger { color: var(--error-color); border-color: var(--error-color); box-shadow: 0 0 15px rgba(251,113,133,0.45); }
+        .timer-box.danger .time-dot { background: var(--error-color); box-shadow: 0 0 10px var(--error-color); }
+        .hidden-timer { color: transparent !important; box-shadow: none; border-color: transparent; }
+        
+        .icon-btn { background: var(--input-bg); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; width: 44px; height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; outline: none; transition: 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.8); }
+        .icon-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(255,255,255,0.06); box-shadow: 0 0 15px var(--accent-glow); }
+
+        /* Smart Cheers */
+        .cheer-wrapper { position: fixed; top: -140px; right: 20px; z-index: 99999; pointer-events: none; transition: top 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width: 90vw; }
+        .cheer-wrapper.show { top: 20px; }
+        .cheer-bubble { background: var(--input-bg); backdrop-filter: blur(20px); border-radius: 16px; padding: 16px 22px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 15px; border: 1px solid rgba(255,255,255,0.12); border-right: 5px solid var(--accent); box-shadow: 0 20px 40px rgba(0,0,0,0.9); direction: rtl; }
+        .cheer-bubble img { grid-column: 2; grid-row: 1 / span 3; width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--accent); background: #FFFFFF !important; padding: 4px; object-fit: contain; aspect-ratio: 1/1; }
+        .cheer-en { font-family:'Outfit', sans-serif; font-size:15px; font-weight:900; direction:ltr; text-align:left; color: #FFF; }
+        .cheer-separator { grid-column: 1; width: 100%; height: 1px; background: rgba(255,255,255,0.08); border-bottom: 1px dashed rgba(255,255,255,0.15); margin: 6px 0; }
+        .cheer-ar { font-family:'Cairo', sans-serif; font-size:14px; font-weight:800; color:var(--accent); direction:rtl; text-align:right; }
+
+        @keyframes blink { 0%, 100% {opacity:1;} 50% {opacity:0.2;} }
+
+        .content-body, #result-screen { padding: 40px 30px; flex: 1; position: relative; }
+        #start-screen { text-align: center; }
+        .welcome-card { background: var(--card-bg); border-radius: 20px; padding: 42px 25px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+        .welcome-card h3 { font-size: 26px; font-weight: 900; color: var(--accent); margin-bottom: 18px; text-shadow: 0 0 15px var(--accent-glow); }
+        .welcome-card p { font-size: 16px; line-height: 1.9; color: var(--text-main); font-weight: 600; }
+        
+        .ta-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+        .ta-btn { background: var(--input-bg); color: var(--text-muted); border: 2px solid rgba(255,255,255,0.1); padding: 16px; font-size: 16px; border-radius: 14px; font-weight: 800; font-family: 'Outfit', 'Cairo'; cursor: pointer; transition: 0.3s; }
+        .ta-btn.active { background: rgba(255,255,255,0.06); color: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); transform: scale(1.02); }
+
+        .avatar-grid { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 15px; flex-wrap: nowrap; overflow-x: auto; padding: 15px 5px 25px 5px; }
+        .avatar-option { font-size: 34px; padding: 14px 20px; background: var(--input-bg); border-radius: 16px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 12px rgba(0,0,0,0.6); transition: 0.3s; flex-shrink: 0; }
+        .avatar-option.selected { background: rgba(255,255,255,0.1); border-color: var(--accent); box-shadow: 0 0 25px var(--accent-glow); transform: scale(1.1) translateY(-5px); }
+
+        .input-group input { width: 100%; padding: 22px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.15); background: var(--input-bg); color: var(--text-main); font-size: 18px; outline: none; margin-bottom: 30px; font-weight: 800; text-align: center; box-shadow: inset 0 2px 8px rgba(0,0,0,0.9); transition: 0.3s; }
+        .input-group input:focus { border-color: var(--accent); box-shadow: inset 0 2px 8px rgba(0,0,0,0.9), 0 0 20px var(--accent-glow); }
+        .input-group input::placeholder { color: #78716C; }
+
+        #quiz-screen, #result-screen { display: none; }
+        
+        .hud-progress-wrapper { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 20px 24px 30px; margin-bottom: 35px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); position: relative; }
+        .hud-progress-wrapper::before { content: ''; position: absolute; top: 0; right: 0; width: 6px; height: 100%; background: var(--accent); border-radius: 0 16px 16px 0; box-shadow: 0 0 15px var(--accent-glow); }
+        .hud-stats { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; direction: rtl; flex-wrap: wrap; gap: 10px; }
+        .hud-student { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 17px; color: #FFF; }
+        .hud-student .avatar-ring { background: var(--input-bg); border: 2px solid var(--accent); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px var(--accent-glow); font-size: 24px; flex-shrink: 0; }
+        .hud-counter { font-family: 'Outfit'; font-weight: 900; font-size: 18px; color: var(--accent); direction: ltr; text-shadow: 0 0 10px var(--accent-glow); }
+        .hud-bar-container { margin-top: 30px; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; position: relative; direction: ltr; margin-right: 25px; margin-left: 25px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.9); }
+        .hud-bar-fill { position: relative; height: 100%; background: linear-gradient(90deg, var(--accent), #FFEDD5); width: 0%; transition: width 0.6s ease; border-radius: 4px; box-shadow: 0 0 15px var(--accent-glow); }
+        .hud-avatar-runner { position: absolute; right: -22px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; background: var(--input-bg); border: 2px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 15px var(--accent-glow); flex-shrink: 0; z-index: 5; transition: 0.6s ease; }
+
+        .station-card { background: var(--card-bg); padding: 40px 30px; border-radius: 20px; margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 15px 35px rgba(0,0,0,0.6); }
+        .question-text { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; direction: ltr; width: 100%; }
+        /* 🛡️ BULLETPROOF ENCAPSULATION */
+        .question-text-wrapper { flex: 1; font-family: 'Outfit'; font-size: var(--q-font-size); font-weight: 800; line-height: 1.7; transition: 0.3s; width: 100%; display: block; text-align: left; direction: ltr; color: #FFF; }
+        
+        .options-list { display: flex; flex-direction: column; gap: 18px; direction: ltr; }
+        .option-item { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06); border-left: 5px solid #57453A; border-radius: 14px; padding: 20px 24px; cursor: pointer; display: flex; align-items: center; gap: 20px; transition: 0.2s; }
+        .option-item.selected { background: rgba(255,255,255,0.08); border-color: var(--accent); border-left: 6px solid var(--accent); box-shadow: 0 0 25px var(--accent-glow); }
+        .opt-letter { background: var(--input-bg); color: var(--accent); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Outfit'; font-weight: 900; font-size: 18px; border: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
+        .option-item.selected .opt-letter { background: var(--accent); color: #0B0705; border-color: var(--accent); text-shadow: none; }
+        .opt-text { font-family: 'Outfit'; font-weight: 600; font-size: 19px; color: var(--text-muted); direction: ltr; text-align: left; }
+        .option-item.selected .opt-text { color: #FFF; }
+
+        .action-btns { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 20px; direction: ltr; }
+        .btn { padding: 20px 30px; border-radius: 16px; font-weight: 900; font-size: 17px; border: 1px solid var(--accent); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Outfit', 'Cairo'; text-transform: uppercase; transition: 0.3s; }
+        .btn-outline { background: transparent; color: #FFF; border-color: rgba(255,255,255,0.15); }
+        .btn-outline:hover:not(:disabled) { background: rgba(255,255,255,0.06); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 25px var(--accent-glow); }
+        .btn-prev { min-width: 140px; border-color: rgba(255,255,255,0.08); color: var(--text-muted); }
+        .btn-prev:hover:not(:disabled) { border-color: var(--text-main); color: var(--text-main); background: rgba(255,255,255,0.05); }
+        .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; }
+        .btn-solid { background: linear-gradient(135deg, var(--accent), #1C120D); color: #FFFFFF; box-shadow: 0 0 30px var(--accent-glow); flex: 1; font-size: 19px; }
+        .btn-solid:hover { transform: translateY(-3px); box-shadow: 0 0 40px var(--accent-glow); }
+
+        .score-card { background: var(--card-bg); border-radius: 24px; padding: 50px 25px; text-align: center; margin-bottom: 40px; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+        .score-circle { width: 240px; height: 240px; border-radius: 50%; margin: 0 auto 30px; display: flex; align-items: center; justify-content: center; font-family: 'Outfit'; font-size: 62px; font-weight: 900; color: #FFF; background: linear-gradient(135deg, var(--accent), #0B0705); border: 12px solid var(--bg-dark); box-shadow: 0 0 50px var(--accent-glow), 0 0 0 5px var(--accent); direction: ltr; }
+        #score-percent-text { font-family: 'Outfit'; font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 15px; direction: ltr; }
+        
+        #student-display-name { font-size: 24px; font-weight: 900; color: #FFF; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .result-avatar { font-size: 28px; background: var(--input-bg); border: 2px solid var(--accent); border-radius: 50%; width: 50px; height: 50px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 15px var(--accent-glow); }
+        
+        .scratch-container { position: relative; display: inline-block; margin-top: 10px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 35px rgba(0,0,0,0.9); border: 1px solid rgba(255,255,255,0.12); }
+        .badge-award { display: inline-block; background: linear-gradient(135deg, var(--accent), #0B0705); color: #FFFFFF; padding: 24px 40px; font-weight: 900; font-size: 24px; min-width: 320px; min-height: 85px; font-family: 'Outfit', 'Cairo'; }
+        #scratch-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: crosshair; z-index: 5; }
+
+        .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 50px; }
+        .result-actions .btn { width: 100%; font-size: 15px; padding: 18px; border-radius: 14px; }
+        .btn-full { grid-column: span 2; }
+        .btn-whatsapp { background: #10B981; color: #fff; border-color: #10B981; }
+
+        .review-item { background: var(--card-bg); border-radius: 16px; padding: 30px; margin-bottom: 25px; text-align: left; direction: ltr; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 5px 20px rgba(0,0,0,0.6); page-break-inside: avoid; }
+        .review-item.is-correct { border-left: 6px solid var(--success-color); }
+        .review-item.is-wrong { border-left: 6px solid var(--error-color); }
+        .explanation-box { background: rgba(255,255,255,0.02); border-radius: 12px; padding: 22px; margin-top: 20px; border-right: 4px solid var(--accent); display: flex; flex-direction: column; gap: 12px; border: 1px solid rgba(255,255,255,0.06); }
+        
+        #cheat-modal, #pause-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 7, 5, 0.92); z-index: 999999; align-items: center; justify-content: center; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); }
+        .cheat-content { background: var(--card-bg); padding: 45px 35px; border-radius: 24px; text-align: center; max-width: 90%; width: 500px; border: 2px solid var(--error-color); box-shadow: 0 0 50px rgba(251,113,133,0.35); }
+        .cheat-content h1 { margin-bottom: 18px; font-size: 28px; }
+        .cheat-content p { font-size: 17px; line-height: 1.8; margin-bottom: 25px; white-space: pre-line; }
+
+        /* ========================================================
+           🖨️ PRINT MASTER ENGINE V.MAX (A4, Header, Footer, Watermark)
+           ======================================================== */
+        #print-container { display: none; }
+
+        @media print {
+            @page { size: A4; margin: 0; }
+            body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; }
+            .no-print, #app-container, .bg-orb, .bg-grid, #cheat-modal, #pause-modal { display: none !important; }
+            
+            #print-container { display: block !important; width: 100%; max-width: 210mm; margin: 0 auto; background: transparent; }
+            
+            table.print-table { width: 100%; border-collapse: collapse; }
+            thead.print-thead { display: table-header-group; }
+            tfoot.print-tfoot { display: table-footer-group; }
+            tbody.print-tbody { display: table-row-group; }
+            
+            .header-content { display: flex; align-items: center; gap: 15px; padding: 15mm 15mm 5mm; border-bottom: 2px solid #000; margin-bottom: 5mm; justify-content: flex-start; text-align: left; direction: ltr; }
+            .header-content img { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #000; }
+            .header-content div strong { font-family: 'Outfit'; font-size: 26px; font-weight: 900; display: block; color: #000; line-height: 1.2; text-align: left; }
+            .header-content div span { font-family: 'Outfit'; font-size: 14px; color: #333; text-transform: uppercase; letter-spacing: 1px; text-align: left; display: block; }
+
+            .footer-content { display: flex; justify-content: space-between; align-items: center; padding: 5mm 15mm 15mm; border-top: 2px solid #000; font-family: 'Outfit'; font-weight: bold; font-size: 14px; color: #000; direction: ltr; }
+            .page-number:after { counter-increment: page; content: "Page " counter(page); }
+
+            .print-watermark { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.08; z-index: 9999; pointer-events: none; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; text-align: center; }
+            .print-watermark img { width: 350px; height: 350px; border-radius: 50%; filter: grayscale(100%); display: block; margin: 0 auto; }
+
+            .exam-title-box { text-align: left; direction: ltr; margin-bottom: 10mm; padding: 0 15mm; }
+            .exam-title-box h2 { font-family: 'Outfit'; font-size: 26px; font-weight: 900; color: #000; text-transform: uppercase; margin-bottom: 15px; text-align: left; }
+            .student-info-row { display: flex; align-items: flex-end; justify-content: flex-start; gap: 30px; font-family: 'Outfit', 'Cairo'; font-size: 16px; font-weight: 700; width: 100%; direction: ltr; text-align: left; }
+            .info-field { display: flex; align-items: flex-end; }
+            .name-field { flex: 2.5; }
+            .score-field { flex: 1; }
+            .info-label { margin-right: 10px; white-space: nowrap; padding-bottom: 2px; }
+            .info-line { border-bottom: 2px dotted #000; flex: 1; min-height: 20px; padding-bottom: 2px; text-align: center; color: #000; font-size: 18px; }
+
+            .print-q-container { padding: 0 15mm; }
+            .print-q-item { page-break-inside: avoid; margin-bottom: 22px; font-family: 'Outfit', 'Cairo'; }
+            .print-q-text { font-size: 17px; font-weight: 800; color: #000; margin-bottom: 10px; direction: ltr; text-align: left; display: block; width: 100%; }
+            .print-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; direction: ltr; text-align: left; }
+            .print-opt-item { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #000; }
+            .print-opt-letter { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #000; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0; }
+            .print-rule-box { display: none; }
+
+            /* MODE 1: Blank Exam + OMR */
+            body.print-blank-mode .print-opt-item.is-correct-opt { background: transparent !important; border: none !important; padding: 0 !important; }
+
+            /* MODE 2: Teacher Copy / Model Answer */
+            body.print-notes-mode #print-title-out::after { content: " (Model Answer & Notes)"; font-size: 16px; color: #555; display: block; margin-top: 5px; text-transform: none; }
+            body.print-notes-mode .print-opt-item.is-correct-opt { display: flex !important; background: #f0fdf4 !important; border: 1px solid #16a34a !important; padding: 8px 10px; border-radius: 8px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body.print-notes-mode .print-opt-item.is-correct-opt .print-opt-letter { background: #16a34a !important; color: #fff !important; border-color: #16a34a !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body.print-notes-mode .print-rule-box { display: block !important; background: #f8fafc !important; border: 1px dashed #64748b !important; padding: 12px !important; border-radius: 8px !important; margin-top: 10px !important; font-family: 'Cairo'; font-size: 14px; font-weight: 700; direction: rtl; text-align: right; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body.print-notes-mode .omr-container { display: none !important; }
+
+            /* OMR Bubble Sheet */
+            .omr-container { display: none; page-break-before: always; padding: 10mm 15mm; font-family: 'Outfit'; }
+            body.omr-active .omr-container { display: block !important; }
+            .omr-title { text-align: center; font-size: 24px; font-weight: 900; margin-bottom: 20px; text-transform: uppercase; direction: ltr; }
+            .omr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 25px; direction: ltr; }
+            .omr-row { display: flex; align-items: center; gap: 12px; }
+            .omr-q-num { font-weight: 900; font-size: 15px; width: 28px; text-align: right; }
+            .omr-bubbles { display: flex; gap: 5px; }
+            .omr-bubble { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #000; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; }
+        }
+
+        /* 📱 MOBILE THUMB-FRIENDLY ADJUSTMENTS */
+        @media (max-width: 768px) {
+            body { padding: 12px 6px; }
+            .main-container { border-radius: 20px; }
+            header { padding: 65px 15px 25px; }
+            .top-bar-controls { top: 12px; padding: 0 12px; }
+            header img { width: 90px; height: 90px; margin-top: 15px; }
+            header h1 { font-size: 24px; }
+            .content-body, #result-screen { padding: 25px 16px; }
+            .timer-box { font-size: 15px; height: 40px; }
+            .icon-btn { width: 40px; height: 40px; }
+            .cheer-bubble { padding: 14px 18px; }
+            .avatar-grid { gap: 10px; padding: 15px 5px 25px 5px; }
+            .avatar-option { font-size: 26px; padding: 10px 14px; }
+            .action-btns { flex-direction: column; gap: 14px; margin-top: 30px; }
+            .btn { width: 100%; font-size: 16px; padding: 18px; }
+            .result-actions { grid-template-columns: 1fr; }
+            .btn-full { grid-column: span 1; }
+            .score-circle { width: 185px; height: 185px; font-size: 46px; }
+        }
+    </style>
+</head>
+<body id="main-body" class="theme-1">
+
+<div class="bg-orb"></div>
+<div class="bg-grid"></div>
+
+<div id="cheat-modal">
+    <div class="cheat-content">
+        <h1 style="color: var(--error-color);">🚨 رادار المراقبة الصامت</h1>
+        <p id="cheat-msg">تم رصد خروجك من شاشة التحدي وفقدان التركيز!</p>
+        <button type="button" onclick="document.getElementById('cheat-modal').style.display='none'" class="btn btn-outline" style="color:var(--error-color); border-color:var(--error-color); width:100%;">تمام، هركز جوه التحدي</button>
+    </div>
+</div>
+
+<div id="pause-modal">
+    <div class="cheat-content" style="border-color: var(--accent);">
+        <h1 style="color: var(--accent);">⏸️ إيقاف مؤقت آمن</h1>
+        <p id="pause-count-msg" style="color: var(--text-main); font-size: 18px; margin-bottom: 12px;"></p>
+        <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 28px;">خلي بالك: رادار المراقبة لسه شغال، ولو خرجت بره المتصفح هيتسجل عليك تحذير.</p>
+        <button type="button" onclick="togglePause()" class="btn btn-solid" style="width:100%;">▶️ استئناف التحدي</button>
+    </div>
+</div>
+
+<!-- ========================================================
+     🖨️ PRINT MASTER ENGINE V.MAX CONTAINER
+     ======================================================== -->
+<div id="print-container">
+    <div class="print-watermark">
+        <img src="https://lh3.googleusercontent.com/d/1BqwA44F0BAwWMSwBnBeDIkfkNgBEtif-" alt="Watermark">
+    </div>
+    <table class="print-table">
+        <thead class="print-thead">
+            <tr>
+                <td>
+                    <div class="header-content">
+                        <img src="https://lh3.googleusercontent.com/d/1BqwA44F0BAwWMSwBnBeDIkfkNgBEtif-" alt="Logo">
+                        <div><strong>Mr. Ayman Kamel</strong><span>English Language Educator</span></div>
+                    </div>
+                </td>
+            </tr>
+        </thead>
+        <tbody class="print-tbody">
+            <tr>
+                <td>
+                    <div class="exam-title-box">
+                        <h2 id="print-title-out">ELITE CHALLENGE - CODE: CSV-A1-63</h2>
+                        <div class="student-info-row">
+                            <div class="info-field name-field"><span class="info-label">Student Name:</span><div class="info-line" id="print-doc-student"></div></div>
+                            <div class="info-field score-field"><span class="info-label">Score:</span><div class="info-line" id="print-score-out">/ 63</div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="print-q-container" id="print-q-list"></div>
+
+                    <div class="omr-container">
+                        <div class="omr-title">OMR Bubble Sheet</div>
+                        <div class="omr-grid" id="omr-grid"></div>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+        <tfoot class="print-tfoot">
+            <tr>
+                <td>
+                    <div class="footer-content">
+                        <div>📞 01284749899</div>
+                        <div class="page-number"></div>
+                    </div>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="main-container" id="app-container">
+    
+    <header class="no-print">
+        <div class="top-bar-controls">
+            <div class="left-controls">
+                <div class="time-controls" id="timer-container" style="display: none;">
+                    <div class="timer-box" id="timer-box"><div class="time-dot"></div><span id="timer-text">--:--</span></div>
+                    <button type="button" class="icon-btn" id="btn-pause" onclick="togglePause()" title="إيقاف مؤقت">⏸️</button>
+                    <button type="button" class="icon-btn" id="btn-timer-view" onclick="toggleTimerView()" title="إخفاء الوقت">⏱️</button>
+                </div>
+            </div>
+            <div class="right-controls">
+                <div class="eye-care-controls" id="eye-care-container" style="display: none;">
+                    <button type="button" class="icon-btn" onclick="changeFontSize(2)" title="تكبير الخط">A+</button>
+                    <button type="button" class="icon-btn" onclick="changeFontSize(-2)" title="تصغير الخط">A-</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cheer-wrapper" id="cheer-wrapper">
+            <div class="cheer-bubble">
+                <div class="cheer-text">
+                    <div class="cheer-en" id="cheer-en"></div>
+                    <div class="cheer-separator"></div>
+                    <div class="cheer-ar" id="cheer-ar"></div>
+                </div>
+                <img src="https://lh3.googleusercontent.com/d/1BqwA44F0BAwWMSwBnBeDIkfkNgBEtif-" alt="Mr. Ayman Kamel">
+            </div>
+        </div>
+
+        <img src="https://lh3.googleusercontent.com/d/1BqwA44F0BAwWMSwBnBeDIkfkNgBEtif-" alt="Mr. Ayman Kamel Logo" onclick="triggerEasterEgg()">
+        <h1>Mr. Ayman Kamel</h1>
+        <p class="job-title">English Language Educator</p>
+        <p class="slogan" style="unicode-bidi: isolate; direction: ltr;">"Let's learn together!"</p>
+        <div class="vip-phone">📞 01284749899</div>
+    </header>
+
+    <div class="content-body no-print" id="start-body">
+        <div id="start-screen">
+            <div class="welcome-card">
+                <h3>🌟 خطوتك لنادي النخبة تبدأ دلوقتي!</h3>
+                <p>التحدي ده معمول مخصوص عشان يقيس تركيزك الحقيقي وقوة ملاحظتك في أدق التفاصيل تحت الضغط. ركّز في كل كلمة واثبت إنك قدها.<br><br>جاهز تدخل تحدي النخبة وتكسر الرقم القياسي؟</p>
+            </div>
+            
+            <h4 style="color: var(--text-main); font-weight: 800; margin-bottom: 15px; text-align: center;">اختار مستوى التحدي الزمني:</h4>
+            <div class="ta-grid">
+                <button type="button" class="btn ta-btn" onclick="setTimeAttack(20, this)">⚡ 20ث (أساطير)</button>
+                <button type="button" class="btn ta-btn" onclick="setTimeAttack(30, this)">🔥 30ث (محترفين)</button>
+                <button type="button" class="btn ta-btn" onclick="setTimeAttack(45, this)">⏳ 45ث (أبطال)</button>
+                <button type="button" class="btn ta-btn active" onclick="setTimeAttack(0, this)">🛑 كلاسيك (وقت مفتوح)</button>
+            </div>
+            
+            <h4 style="color: var(--text-main); font-weight: 800; margin-bottom: 15px; text-align: center;">اختار مفتاح العبور الخاص بيك:</h4>
+            <div class="avatar-grid">
+                <div class="avatar-option selected" onclick="selectAvatar(this, '💎')">💎</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🚀')">🚀</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '⚡')">⚡</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🏆')">🏆</div>
+            </div>
+            <div class="input-group">
+                <input type="text" id="studentName" placeholder="اكتب اسمك الثلاثي هنا عشان تبدأ..." autocomplete="off" onkeypress="if(event.key === 'Enter') startQuiz()">
+            </div>
+            <button type="button" class="btn btn-solid" style="width:100%" id="start-btn-action" onclick="startQuiz()">START ASSESSMENT ➔</button>
+        </div>
+
+        <div id="quiz-screen" style="display: none;">
+            <div class="hud-progress-wrapper">
+                <div class="hud-stats">
+                    <div class="hud-student"><div class="avatar-ring" id="hud-avatar">💎</div> <span id="hud-name">--</span></div>
+                    <div class="hud-counter" id="progress-count">Q: 1 / 63</div>
+                </div>
+                <div class="hud-bar-container">
+                    <div class="hud-bar-fill" id="energy-bar"><div class="hud-avatar-runner" id="hud-moving-avatar">💎</div></div>
+                </div>
+            </div>
+            <div class="station-card" id="q-box">
+                <div class="question-text">
+                    <div class="question-text-wrapper"><span id="question-text-content" style="display: block; width: 100%; direction: ltr; text-align: left;">--</span></div>
+                    <div class="tts-btn-container"><button type="button" class="icon-btn" style="border-color:var(--accent); color:var(--accent); background: var(--input-bg);" onclick="speakQuestion()" title="استمع للسؤال">🔊</button></div>
+                </div>
+                <div class="options-list" id="options-list" style="direction: ltr;"></div>
+            </div>
+            <div class="action-btns">
+                <button type="button" class="btn btn-solid" id="next-btn" onclick="nextQuestion()">NEXT ➔</button>
+                <button type="button" class="btn btn-solid" id="submit-btn" onclick="calculateScore()" style="display: none;">🚀 SUBMIT</button>
+                <button type="button" class="btn btn-prev" id="prev-btn" onclick="prevQuestion()" disabled>⬅ PREV</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" style="display: none;">
+        <div class="score-card no-print">
+            <div class="score-circle" id="score-percentage">0 / 0</div>
+            <div id="score-percent-text">Accuracy: 0%</div>
+            <div id="student-display-name"><span class="result-avatar" id="res-avatar">💎</span> <span id="res-name"></span></div>
+            <div class="scratch-container">
+                <div id="badge-award-box" class="badge-award">اخدش عشان تشوف رتبتك</div>
+                <canvas id="scratch-canvas"></canvas>
+            </div>
+            <p id="score-details" style="font-size: 16px; font-weight: 700; margin-top: 25px; color: var(--text-muted);"></p>
+        </div>
+
+        <div class="result-actions no-print">
+            <button type="button" class="btn btn-outline" onclick="printBlankExam()">🖨️ طباعة كاختبار ورقي</button>
+            <button type="button" class="btn btn-outline" onclick="printSmartNotes()">📥 مذكرة الأخطاء (شرح)</button>
+            
+            <button type="button" class="btn btn-solid btn-full" id="cert-btn" onclick="downloadCertificate()" style="display: none;">📜 استخراج شهادة النخبة</button>
+            <button type="button" class="btn btn-outline btn-whatsapp" onclick="shareToTeacherWhatsApp()">👨‍🏫 إرسال التقرير لمستر أيمن</button>
+            <button type="button" class="btn btn-outline btn-whatsapp" onclick="shareToParentWhatsApp()">👨‍👩‍👧 تقرير ولي الأمر</button>
+            <button type="button" class="btn btn-outline btn-full" style="color:var(--accent); border-color:var(--accent);" onclick="location.reload()">🔄 إعادة المحاولة</button>
+        </div>
+
+        <h3 class="no-print" style="text-align: right; color: var(--text-main); margin-top: 20px; border-bottom: 2px dashed rgba(251, 146, 60, 0.28); padding-bottom: 12px; font-weight: 900; margin-bottom: 25px;">📂 المراجعة اللحظية (Smart Revision):</h3>
+        
+        <div id="review-list" class="no-print"></div>
+    </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxps3pkSIfSFL8rwhCNMlNCEYkeL2ooxYo_6WgWRXHHL0hcY0owu-x0qRtZei0migOyxg/exec";
+const EXAM_TITLE = "ELITE CHALLENGE - CODE: CSV-A1-63";
+const EXAM_SCORE_TEXT = "/ 63";
+
+function tryVibrate(pattern) { if (navigator.vibrate) try { navigator.vibrate(pattern); } catch(e){} }
+
+/* 🔥 REFRESH PROTECTION 🔥 */
+window.addEventListener('beforeunload', function (e) {
+    const qs = document.getElementById('quiz-screen');
+    if (qs && qs.style.display === 'block' && !isSubmitting) {
+        e.preventDefault();
+        e.returnValue = ''; 
+    }
+});
+
+/* 🖨️ Print Master Engine Direct Modes */
+function preparePrintData() {
+    const titleOut = document.getElementById("print-title-out");
+    const scoreOut = document.getElementById("print-score-out");
+    if(titleOut) titleOut.innerText = EXAM_TITLE;
+    if(scoreOut) scoreOut.innerText = EXAM_SCORE_TEXT;
+}
+
+function printBlankExam() {
+    preparePrintData();
+    const scoreOut = document.getElementById("print-score-out");
+    const docStudent = document.getElementById("print-doc-student");
+    if(scoreOut) scoreOut.innerText = EXAM_SCORE_TEXT;
+    if(docStudent) docStudent.innerText = "";
+    document.body.classList.remove('print-notes-mode');
+    document.body.classList.add('print-blank-mode');
+    document.body.classList.add('omr-active'); 
+    window.print();
+    document.body.classList.remove('print-blank-mode');
+    document.body.classList.remove('omr-active');
+}
+
+function printSmartNotes() {
+    preparePrintData();
+    const scoreOut = document.getElementById("print-score-out");
+    const docStudent = document.getElementById("print-doc-student");
+    if(scoreOut) scoreOut.innerText = `${window.finalScore || 0} / ${quizData.length}`;
+    if(docStudent) docStudent.innerText = studentName;
+    document.body.classList.remove('print-blank-mode');
+    document.body.classList.remove('omr-active'); 
+    document.body.classList.add('print-notes-mode');
+    window.print();
+    document.body.classList.remove('print-notes-mode');
+}
+
+/* Audio & Init */
+let audioCtx = null;
+function initAudio() { try { if (!audioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; if(AudioContext) audioCtx = new AudioContext(); } if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); } catch(e) {} }
+function playTone(freq, type, duration) { try { initAudio(); if (!audioCtx) return; let osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.value = freq; gain.gain.setValueAtTime(0.05, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration); } catch(e) {} }
+function soundWrongTime() { tryVibrate([120, 60, 120]); playTone(150, 'sawtooth', 0.3); setTimeout(()=>playTone(100, 'sawtooth', 0.4), 200); }
+function soundBossWin() { tryVibrate([200, 100, 200, 100, 200]); [523, 659, 783, 1046, 1318].forEach((f,i)=> setTimeout(()=>playTone(f,'square',0.15), i*100)); }
+
+function speakQuestion() {
+    if ('speechSynthesis' in window) {
+        try {
+            window.speechSynthesis.cancel();
+            let text = quizData[currentQuestion].originalQ
+                .replace(/[\u0600-\u06FF]+/g, "")
+                .replace(/_+/g, " blank ")
+                .replace(/-{4,}/g, " blank ")
+                .replace(/\.{3,}/g, " blank ");
+            let msg = new SpeechSynthesisUtterance(text); msg.lang = 'en-US'; msg.rate = 0.85;
+            window.speechSynthesis.speak(msg);
+        } catch(e){}
+    }
+}
+
+function initScratchCard() {
+    try {
+        const container = document.getElementById("badge-award-box");
+        const canvas = document.getElementById("scratch-canvas");
+        if(!container || !canvas) return;
+        const ctx = canvas.getContext("2d");
+        canvas.width = container.offsetWidth; canvas.height = container.offsetHeight;
+        let currentAccent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#FB923C';
+        ctx.fillStyle = '#0B0705'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = "bold 18px 'Cairo', sans-serif"; ctx.fillStyle = currentAccent;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("🪄 اخدش هنا عشان تشوف رتبتك", canvas.width/2, canvas.height/2);
+        let isDrawing = false;
+        function scratch(e) {
+            if(!isDrawing) return; e.preventDefault();
+            let rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+            let clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+            let x = clientX - rect.left;
+            let y = clientY - rect.top;
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath(); ctx.arc(x, y, 35, 0, Math.PI*2); ctx.fill();
+        }
+        canvas.onmousedown = () => isDrawing = true; canvas.ontouchstart = () => isDrawing = true;
+        canvas.onmouseup = () => isDrawing = false; canvas.ontouchend = () => isDrawing = false;
+        canvas.onmousemove = scratch; canvas.ontouchmove = scratch;
+    } catch(e) {}
+}
+
+/* 🧠 15 Brand-New Exclusive Cheers */
+const cheers = [
+    {en: "Forged in copper, sharp as steel!", ar: "تركيزك متين زي الحديد، ولا غلطة تعدي عليك!"},
+    {en: "You're cracking every single code!", ar: "بتفك شفرة كل سؤال في لمح البصر، عاش!"},
+    {en: "Zero panic, full command!", ar: "أعصابك رايقة ومسيطر على الساحة 100%!"},
+    {en: "Pure mastery on full display!", ar: "أداء أسطوري يشرف، كمّل يا وحش!"},
+    {en: "Spotting traps like a hawk!", ar: "عينك صقر بتلقط الأفخاخ قبل ما تقرب منها!"},
+    {en: "That pace is unstoppable!", ar: "إيقاعك مثالي، لا متسرع ولا بطيء، الله ينور!"},
+    {en: "Every step builds the legend!", ar: "كل محطة بتعديها بتثبت إنك من نادي الـ 1%!"},
+    {en: "No luck needed—just pure brains!", ar: "مفيش حظ هنا، كله دماغ وفهم حقيقي!"},
+    {en: "Keep that fire roaring!", ar: "الحماس عالي والتركيز في السما، أوعى تهدّي!"},
+    {en: "Clean precision under pressure!", ar: "دقتك تحت الضغط حاجة تدرس يا بطل!"},
+    {en: "You're owning every round!", ar: "جولة ورا جولة والنتيجة العالية في جيبك!"},
+    {en: "Locked onto the gold standard!", ar: "عينك على التقفيل ومافيش تنازل عنه!"},
+    {en: "Smart moves, fearless clicks!", ar: "اختيارات ذكية وثقة عالية في كل ضغطة!"},
+    {en: "The peak is right in front of you!", ar: "القمة خلاص قدامك، خطوات بسيطة وتوصل!"},
+    {en: "Wrap it up like a true champion!", ar: "اختمها بأقوى أداء وخذ التاج بتاعك!"}
+];
+let lastCheerIndex = -1; 
+function triggerTeacherCheer() {
+    const wrapper = document.getElementById("cheer-wrapper");
+    if(!wrapper) return;
+    let randomIndex; do { randomIndex = Math.floor(Math.random() * cheers.length); } while (randomIndex === lastCheerIndex); 
+    lastCheerIndex = randomIndex;
+    const enEl = document.getElementById("cheer-en");
+    const arEl = document.getElementById("cheer-ar");
+    if(enEl) enEl.innerText = cheers[randomIndex].en;
+    if(arEl) arEl.innerText = cheers[randomIndex].ar;
+    wrapper.classList.add("show"); setTimeout(() => { wrapper.classList.remove("show"); }, 3500);
+}
+
+/* 🦅 EASTER EGG (Logo 5 Clicks with Confetti zIndex 999999) */
+let logoClicks = 0, logoClickTimer;
+function triggerEasterEgg() {
+    logoClicks++; clearTimeout(logoClickTimer);
+    logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1500);
+    if(logoClicks >= 5) {
+        soundBossWin();
+        try {
+            let confColor = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#FB923C';
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 300, spread: 150, origin: { y: 0.5 }, colors: ['#0B0705', confColor, '#FFF7ED'], zIndex: 999999 });
+            }
+        } catch(e){}
+        alert("💎 Titan Copper Theme Active (Masterpiece)! 💎"); 
+        logoClicks = 0; 
+    }
+}
+
+function changeFontSize(change) {
+    const root = document.documentElement;
+    let currentSize = parseInt(getComputedStyle(root).getPropertyValue('--q-font-size')) || 22;
+    let newSize = currentSize + change;
+    if(newSize >= 16 && newSize <= 30) root.style.setProperty('--q-font-size', newSize + 'px');
+}
+
+/* 🔥 EXACT DATA ARRAY - 63 Questions (Verbatim from Images 1-3) 🔥 */
+const rawData = [
+    { q: "1. We're going to get a maid -------------------- us at home.", options: ["help", "to help", "helped", "be helped"], answer: 1, rule: "Active Causative: get + person + to-infinitive", zatona: "بعد الفعل السببي get والفاعل العاقل (a maid) لازم نجيب to + المصدر: to help." },
+    { q: "2. I used to have the mechanic -------------------- my car every year when I was abroad.", options: ["to repair", "to repairing", "repaired", "repair"], answer: 3, rule: "Active Causative: have + person + bare infinitive", zatona: "الميكانيكي عاقل وهو اللي بيصلح العربية، فبعد have في المعلوم نختار المصدر بدون to: repair." },
+    { q: "3. I -------------------- at the garage once a month.", options: ["have checked my car", "have my car checked", "have my car is checked", "check my car"], answer: 1, rule: "Present Simple Passive Causative (at the garage)", zatona: "في الورشة (at the garage) حد تاني بيفحص العربية، فالترتيب الصح للسببية المجهولة هو have my car checked." },
+    { q: "4. While Hamza --------------------, he had lunch at the nearest restaurant.", options: ["has got his car to service", "has got his car serviced", "was getting his car serviced", "was getting his car servicing"], answer: 2, rule: "While + Past Continuous Passive Causative", zatona: "مع While وحدث ماضي بسيط (had lunch) نحتاج ماضي مستمر سببي مجهول: was getting his car serviced." },
+    { q: "5. I got a plumber -------------------- the pipe.", options: ["fixes", "fix", "fixed", "to fix"], answer: 3, rule: "Active Causative: got + person + to-infinitive", zatona: "السباك (a plumber) عاقل هو اللي بيصلح الماسورة، ومع got بنحط to + المصدر: to fix." },
+    { q: "6. Have you ever -------------------- someone to clean your flat?", options: ["had", "made", "done", "got"], answer: 3, rule: "Present Perfect Active Causative: got + person + to-infinitive", zatona: "لأن فيه to + المصدر (to clean) بعد العاقل someone، الفعل السببي الوحيد اللي بياخد to في المعلوم هو got." },
+    { q: "7. I -------------------- a plumber to fix the pipe last week.", options: ["got", "get", "had", "have"], answer: 0, rule: "Past Active Causative: got + person + to-infinitive", zatona: "مع last week لازم ماضي، ومع وجود to fix بعد السباك نختار got." },
+    { q: "8. Do you usually get your room --------------------? - No, I clean it myself.", options: ["clean", "cleaned", "to clean", "cleaning"], answer: 1, rule: "Passive Causative: get + thing + P.P", zatona: "الأوضة (your room) غير عاقل وبيتم تنظيفها (مجهول)، فبعد get نحط التصريف الثالث: cleaned." },
+    { q: "9. I -------------------- my clothes cleaned as the laundry wasn't open.", options: ["hadn't", "didn't have", "haven't", "don't have"], answer: 1, rule: "Past Simple Negative Causative (didn't have)", zatona: "المغسلة ماكنتش مفتوحة في الماضي (wasn't open)، فالنفي في الماضي البسيط للفعل السببي have هو didn't have." },
+    { q: "10. The boss got the employees -------------------- till late at night.", options: ["to work", "be working", "work", "worked"], answer: 0, rule: "Active Causative: got + person + to-infinitive", zatona: "الموظفين (the employees) عاقل ومع الفعل السببي got بنختار to + المصدر: to work." },
+    { q: "11. My mother has me -------- the shopping every week.", options: ["do", "doing", "to do", "done"], answer: 0, rule: "Active Causative: has + person + bare infinitive", zatona: "بعد has والفاعل العاقل (me) بنجيب المصدر بدون to مباشرة: do." },
+    { q: "12. Dina -------- last week.", options: ["gets her house to decorate", "has her house decorated", "got her house to decorate", "had her house decorated"], answer: 3, rule: "Past Simple Passive Causative (last week)", zatona: "مع last week لازم ماضي بسيط، والبيت غير عاقل فبياخد تصريف ثالث بعد had: had her house decorated." },
+    { q: "13. Adel --------------------. He painted it himself.", options: ["has his flat painted", "has his flat been painted", "paints his flat", "painted his flat"], answer: 3, rule: "Active Past Simple (He painted it himself)", zatona: "الجملة التانية بالماضي وبتأكد إنه دهنها بنفسه (He painted it himself)، فنختار ماضي بسيط عادي مش سببي: painted his flat." },
+    { q: "14. When did you last -----------?", options: ["have your hair cut", "cut your hair", "got your hair cut", "had your hair cut"], answer: 0, rule: "Did + bare infinitive Passive Causative", zatona: "بعد did لازم فعل في المصدر، وقص الشعر عند الحلاق بياخد صيغة السببية المجهولة: have your hair cut." },
+    { q: "15. Wait here and I'll -------------------- someone to help you with those bags.", options: ["have", "get", "let", "make"], answer: 1, rule: "Active Causative: get + person + to-infinitive", zatona: "بما إن فيه to + المصدر (to help) بعد someone، الفعل السببي الوحيد اللي بياخد to هنا هو get." },
+    { q: "16. I got my hair -------------------- before the wedding.", options: ["cut", "cuts", "cutting", "to cut"], answer: 0, rule: "Passive Causative: got + thing + P.P", zatona: "الشعر غير عاقل واتقص عند الحلاق، والتصريف الثالث للفعل cut هو cut." },
+    { q: "17. He has had his car repaired means that -------------------- .", options: ["he repaired it himself", "someone else repaired it for him", "he is repairing it now", "he doesn't know when to repair it"], answer: 1, rule: "Meaning of Passive Causative", zatona: "تركيب has had his car repaired معناه إن حد تاني صلّح له العربية: someone else repaired it for him." },
+    { q: "18. Ahmed -------------------- his car repaired tomorrow.", options: ["had", "will have", "has", "going to have"], answer: 1, rule: "Future Passive Causative (tomorrow)", zatona: "مع كلمة tomorrow نستخدم المستقبل البسيط السببي: will have (أما going to have فناقصة is)." },
+    { q: "19. Are you going to ----------- yourself or are you going to have it painted?", options: ["paint the room", "have the room painted", "get the room painted", "have the room paint"], answer: 0, rule: "Direct Active Action (yourself) vs Causative", zatona: "وجود yourself معناه هتعملها بنفسك (مفيش سببية)، فنختار الفعل العادي: paint the room." },
+    { q: "20. \"It's getting cold outside.\" - \"I had Ola -------- the window.\"", options: ["closed", "to close", "to closing", "close"], answer: 3, rule: "Active Causative: had + person + bare infinitive", zatona: "علا (Ola) عاقل وهي اللي قفلت الشباك، فبعد had نحط المصدر بدون to: close." },
+    { q: "21. How often do you have your hair -----------------?", options: ["cutting", "cut", "cuts", "to cut"], answer: 1, rule: "Passive Causative: have + thing + P.P", zatona: "الشعر غير عاقل وبيتقص عند الحلاق، فبعد have نجيب التصريف الثالث: cut." },
+    { q: "22. When did you ----------------- your car serviced?", options: ["have", "had", "had had", "having"], answer: 0, rule: "Did + subject + bare infinitive (have)", zatona: "بعد did في السؤال لازم الفعل يرجع للمصدر بدون إضافات: have." },
+    { q: "23. Are you going to have your beard shaved? - No, I'll ------------ myself.", options: ["get it shaved", "shave it", "allow it shave", "have it shaved"], answer: 1, rule: "Direct Active Action (myself)", zatona: "قال No وفيه myself يعني هيحلقها بنفسه من غير سببية، فنختار shave it." },
+    { q: "24. Does your tooth still hurt? Yes, I have to get a dentist ------------ soon.", options: ["look at it", "to get it looked at", "to look at it", "has it looked at"], answer: 2, rule: "Active Causative: get + person + to-infinitive", zatona: "الدكتور (a dentist) عاقل هو اللي هيكشف على الضرس، ومع get بنحط to + المصدر: to look at it." },
+    { q: "25. This company ----------------- its employees to wear uniforms.", options: ["makes", "lets", "requires", "has"], answer: 2, rule: "Require + object + to-infinitive", zatona: "لأن فيه to + المصدر (to wear) بعد الموظفين، ولا makes ولا lets ولا has بياخدوا to في المعلوم؛ إذن الصح هو requires." },
+    { q: "26. I see you have no time to clean the house, so you'd better get someone -------- it for you.", options: ["to do", "do", "done", "to doing"], answer: 0, rule: "Active Causative: get + person + to-infinitive", zatona: "بعد get والفاعل العاقل (someone) لازم نختار to + المصدر: to do." },
+    { q: "27. Leila usually ------------- twice a year.", options: ["has her teeth checked", "checks her teeth", "has checked her teeth", "get her teeth checked"], answer: 0, rule: "Present Simple Passive Causative (Leila has)", zatona: "فحص الأسنان بيتم عند الدكتور (سببية مجهولة)، ومع المفرد Leila نختار has her teeth checked." },
+    { q: "28. I get my ------------ from my other address.", options: ["mail forward", "mail to forward", "mail forwarding", "mail forwarded"], answer: 3, rule: "Passive Causative: get + thing + P.P", zatona: "البريد (my mail) غير عاقل بيتم تحويله للعنوان التاني، فبعد get نجيب الشيء ثم التصريف الثالث: mail forwarded." },
+    { q: "29. If you can't see properly, you should ----------------- at an oculist's.", options: ["has your eyes tested", "get your eyes tested", "have an eye test", "B & C"], answer: 3, rule: "Passive Causative or Noun Phrase (B & C)", zatona: "بعد should نجيب مصدر، والاختيارين B (get your eyes tested) و C (have an eye test) صح تماماً، إذن الإجابة B & C." },
+    { q: "30. ----------------- from your house?", options: ["Have you ever stolen", "Have you ever got anything stolen", "Have you ever got anything to steal", "Has anything ever stolen"], answer: 1, rule: "Present Perfect Passive Causative Question", zatona: "السؤال هل عمرك اتسرق منك حاجة في بيتك (موقف وقع عليك)، فالصيغة الصح هي Have you ever got anything stolen." },
+    { q: "31. \"This cabinet is beautiful. Did you make it yourself?\" \"No. I had -----------------.\"", options: ["to build it", "built it", "it built", "it build"], answer: 2, rule: "Passive Causative Order: had + object + P.P", zatona: "قال No يعني حد تاني صنعها له، والترتيب الصح بعد had هو المفعول غير العاقل ثم التصريف الثالث: it built." },
+    { q: "32. Police attempt to stop teenagers ----------------- too fast.", options: ["to drive", "driving", "from driving", "B & C"], answer: 3, rule: "Stop + object + (from) + V-ing", zatona: "الفعل stop بمعنى يمنع بياخد بعد المفعول V-ing مباشرة (driving) أو from + V-ing (from driving)، فالإجابة B & C." },
+    { q: "33. Instead of buying a new bicycle, why don't you have your old one --------?", options: ["to fix", "fixing", "fixed", "fixes"], answer: 2, rule: "Passive Causative: have + thing + P.P", zatona: "العجلة القديمة (your old one) غير عاقل وهيتم تصليحها، فبعد have نجيب التصريف الثالث: fixed." },
+    { q: "34. Can you help me ------------- my living room next weekend?", options: ["to paint", "painting", "painted", "be painted"], answer: 0, rule: "Help + object + (to) + infinitive", zatona: "الفعل help بياخد بعد المفعول إما مصدر بدون to أو to + المصدر، والموجود في الاختيارات هو to paint." },
+    { q: "35. We weren't ------------- to take photographs inside the palace by the security staff.", options: ["got", "had", "made", "allowed"], answer: 3, rule: "Passive Allow: weren't allowed to", zatona: "لم يُسمح لنا بالتصوير داخل القصر من قِبل الأمن، فالتصريف الثالث الصح للمعنى هو allowed." },
+    { q: "36. I ------------- my house redecorated next month.", options: ["going to have", "will have", "had", "was having"], answer: 1, rule: "Future Passive Causative (next month)", zatona: "مع next month نحتاج مستقبل، واختيار going to have ناقص am؛ إذن الصح هو will have." },
+    { q: "37. I ------------- my bedroom cleaned every month.", options: ["going to have", "will have", "had", "have"], answer: 3, rule: "Present Simple Passive Causative (every month)", zatona: "كلمة every month بتدل على عادة متكررة (مضارع بسيط)، فالفعل السببي مع I هو have." },
+    { q: "38. We ------------- our windows washed now.", options: ["are having", "have had", "had had", "would have"], answer: 0, rule: "Present Continuous Passive Causative (now)", zatona: "كلمة now بتدل على المضارع المستمر، فالفعل السببي مع We يبقى are having." },
+    { q: "39. My mother forces me ----------------- the piano every day.", options: ["practised", "practise", "practising", "to practise"], answer: 3, rule: "Force + object + to-infinitive", zatona: "الفعل force بمعنى يجبر بياخد بعد المفعول دايماً to + المصدر: to practise." },
+    { q: "40. The test is causing them -----------------. It's really difficult.", options: ["panic", "to panic", "panicked", "panicks"], answer: 1, rule: "Cause + object + to-infinitive", zatona: "الفعل cause بياخد بعد المفعول دايماً to + المصدر: to panic." },
+    { q: "41. A: Can you help me with this? B: -------------", options: ["No! Make Amal to do it!", "No! Get Amal to do it!", "No! Let Amal to do it!", "No! Have Amal to do it!"], answer: 1, rule: "Get + person + to-infinitive vs Make/Let/Have", zatona: "الفعل السببي الوحيد اللي بياخد to + المصدر بعد الشخص العاقل (Amal) هو Get، الباقي كله غلط مع to." },
+    { q: "42. Have your wife ------------- her housework.", options: ["does", "do", "to do", "done"], answer: 1, rule: "Imperative Active Causative: Have + person + bare infinitive", zatona: "الزوجة (your wife) عاقل، وبعد Have في المعلوم نجيب المصدر بدون to: do." },
+    { q: "43. I --------- the car fixed as the garage wasn't open.", options: ["hadn't", "didn't have", "haven't", "don't have"], answer: 1, rule: "Past Simple Negative Causative", zatona: "الورشة ماكنتش مفتوحة في الماضي (wasn't open)، فالنفي السليم في الماضي البسيط هو didn't have." },
+    { q: "44. Yehia has offered to repair my PC, but I'd rather ------ by a professional.", options: ["have done it", "have it done", "do it", "to get it done"], answer: 1, rule: "Would rather + bare infinitive Passive Causative", zatona: "بعد I'd rather نجيب المصدر بدون to، ومع وجود by a professional نحتاج السببية المجهولة بترتيبها الصح: have it done." },
+    { q: "45. Amany isn't making her own dress; She is---------by a designer called Shawky.", options: ["making it", "having it made", "getting made it", "having it make"], answer: 1, rule: "Present Continuous Passive Causative", zatona: "أماني مابتعملش الفستان بنفسها بل عند مصمم (by a designer)، فالترتيب الصح بعد She is هو having it made." },
+    { q: "46. I'm going to do my food shopping online and I'm going to have the food --------.", options: ["deliver", "be delivered", "to deliver", "delivered"], answer: 3, rule: "Passive Causative: have + thing + P.P", zatona: "الأكل (the food) غير عاقل وهيتوصل لحد البيت، فبعد have نجيب التصريف الثالث مباشرة: delivered." },
+    { q: "47. Your hair is too long. You need to -------------.", options: ["cut them", "have it cut", "has it cut", "get it to cut"], answer: 1, rule: "Need to + bare infinitive Passive Causative (hair = it)", zatona: "بعد need to نجيب المصدر، وكلمة hair لا تُعد فتتعامل مفرد (it) والسببية المجهولة لها هي have it cut." },
+    { q: "48. The boss ----------- his desk tidied an hour ago.", options: ["had", "got", "have got", "A & B"], answer: 3, rule: "Past Passive Causative: had / got (A & B)", zatona: "مع an hour ago والمفعول غير العاقل والتصريف الثالث (his desk tidied)، ينفع نستخدم had أو got؛ إذن الإجابة A & B." },
+    { q: "49. \"Why did Amal call?\" - \"She wants ----------- her load some boxes into her car.\"", options: ["that we help", "us helping", "us help", "us to help"], answer: 3, rule: "Want + object pronoun + to-infinitive", zatona: "الفعل want بياخد بعده ضمير مفعول ثم to + المصدر: us to help." },
+    { q: "50. The boss wants the project ----------- before the deadline.", options: ["complete", "to complete", "completing", "to be completed"], answer: 3, rule: "Passive Infinitive after Want: wants + thing + to be + P.P", zatona: "المشروع (the project) غير عاقل وهيتم إنهاؤه (مجهول)، فبعد want نستخدم المصدر المجهول: to be completed." },
+    { q: "51. They don't allow ----------------- in public places.", options: ["to smoke", "smoking", "smoke", "smoked"], answer: 1, rule: "Allow (no object) + V-ing", zatona: "الفعل allow لما ميكونش بعده مفعول به مباشر بياخد V-ing على طول: smoking." },
+    { q: "52. People aren't allowed ----------------- in public places.", options: ["to smoke", "smoking", "smoke", "smoked"], answer: 0, rule: "Passive Allow (aren't allowed) + to-infinitive", zatona: "لما الفعل allow يتحول للمبني للمجهول (aren't allowed) لازم ياخد بعده to + المصدر: to smoke." },
+    { q: "53. They don't permit ----------------- in public places.", options: ["to smoke", "smoking", "smoke", "smoked"], answer: 1, rule: "Permit (no object) + V-ing", zatona: "زي allow بالظبط: الفعل permit لو مفيش بعده مفعول به مباشر بياخد V-ing على طول: smoking." },
+    { q: "54. People aren't permitted ----------------- in public places.", options: ["to smoke", "smoking", "smoke", "smoked"], answer: 0, rule: "Passive Permit (aren't permitted) + to-infinitive", zatona: "لما permit ييجي مبني للمجهول (aren't permitted) لازم يتبعه to + المصدر: to smoke." },
+    { q: "55. She decided to let them ----------------- for the night though she didn't want to.", options: ["have stayed", "staying", "to stay", "stay"], answer: 3, rule: "Let + person + bare infinitive", zatona: "الفعل let مع المفعول (them) بياخد دايماً المصدر بدون to: stay." },
+    { q: "56. We are going to have some work men ---------- our flat soon.", options: ["paint", "to paint", "painted", "be painted"], answer: 0, rule: "Active Causative: have + person + bare infinitive", zatona: "العمال (some work men) عاقل هم اللي هيدهنوا الشقة، ومع have في المعلوم نحط المصدر بدون to: paint." },
+    { q: "57. We are going to have our flat ---------by some work men soon.", options: ["paint", "to paint", "painted", "painting"], answer: 2, rule: "Passive Causative: have + thing + P.P", zatona: "الشقة (our flat) غير عاقل وهتتدهن بواسطة العمال، فبعد have نجيب التصريف الثالث: painted." },
+    { q: "58. The patient was made ---------------- in bed for three days.", options: ["stay", "staying", "to stay", "stayed"], answer: 2, rule: "Passive Make (was made) + to-infinitive", zatona: "الفعل make لما يتحول للمبني للمجهول (was made) لازم ياخد بعده to + المصدر: to stay." },
+    { q: "59. The doctor made the patient ----------------- in bed for three days.", options: ["stay", "staying", "to stay", "stayed"], answer: 0, rule: "Active Make + person + bare infinitive", zatona: "هنا الفعل made مبني للمعلوم (الدكتور أجبر المريض)، فبعد المفعول نحط المصدر بدون to: stay." },
+    { q: "60. We know what ---------------- the river to get polluted.", options: ["wastes", "makes", "causes", "puts in"], answer: 2, rule: "Cause + object + to-infinitive", zatona: "لأن فيه to + المصدر (to get polluted) بعد النهر، الفعل اللي بياخد to بمعنى يسبب هو causes." },
+    { q: "61. My supervisor made -------------- some photocopying before I left work.", options: ["me to do", "me do", "me doing", "me to doing"], answer: 1, rule: "Active Make + object pronoun + bare infinitive", zatona: "بعد made في المعلوم بنجيب ضمير مفعول ثم مصدر بدون to مباشرة: me do." },
+    { q: "62. Which sentence is structurally correct?", options: ["I had he clean the kitchen", "I let him cleans the kitchen", "I got him cleaned the kitchen", "I had him clean the kitchen"], answer: 3, rule: "Active Causative: had + object pronoun + bare infinitive", zatona: "التركيب السليم نحوياً هو ضمير مفعول (him) ومصدر بدون to (clean) بعد had: I had him clean the kitchen." },
+    { q: "63. Which of the following sentences uses a causative verb?", options: ["The project was completed.", "My boss got me to apply for that post.", "I handed her my resignation letter.", "I received a raise after a year of service."], answer: 1, rule: "Identifying a Causative Verb Structure", zatona: "الجملة الوحيدة اللي فيها فعل سببي (got + شخص + to + مصدر) هي: My boss got me to apply for that post." }
+];
+
+let typeInterval = null;
+let timeAttackLevel = 0;
+let isTimeAttack = false;
+
+function setTimeAttack(level, el) {
+    timeAttackLevel = level;
+    isTimeAttack = (level > 0);
+    document.querySelectorAll('.ta-btn').forEach(btn => btn.classList.remove('active'));
+    if(el) el.classList.add('active');
+}
+
+let quizData = [];
+let currentQuestion = 0, userAnswers = {}, studentName = "", selectedAvatar = '💎';
+let totalSeconds = 63 * 240, qTimeLeft = 15, timerInterval = null;
+let isSubmitting = false; 
+let pauseCount = 0, isPaused = false; 
+let cheatWarningsCount = 0;
+
+/* 🛡️ Silent Radar (Active even during Pause) */
+document.addEventListener("visibilitychange", () => {
+    const quizScreen = document.getElementById("quiz-screen");
+    if (document.hidden && quizScreen && quizScreen.style.display === "block" && !isSubmitting) {
+        cheatWarningsCount++;
+        soundWrongTime();
+        if (cheatWarningsCount > 3) {
+            alert("🚨 رادار المراقبة: تم سحب ورقة التقييم إجبارياً لتكرار الخروج من الشاشة!");
+            calculateScore(); 
+        } else {
+            const msgEl = document.getElementById('cheat-msg');
+            if(msgEl) msgEl.innerText = `خلي بالك! رادار المراقبة لقط خروجك من شاشة التحدي.\nده التحذير رقم (${cheatWarningsCount} من 3).\nفي المرة الرابعة الورقة هتتسحب منك تلقائي!`;
+            const modalEl = document.getElementById('cheat-modal');
+            if(modalEl) modalEl.style.display = 'flex';
+        }
+    }
+});
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => { if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'U') || (e.ctrlKey && (e.key === 'c' || e.key === 'v' || e.key === 'x'))) e.preventDefault(); });
+document.addEventListener('copy', e => e.preventDefault()); 
+document.addEventListener('paste', e => e.preventDefault()); 
+document.addEventListener('cut', e => e.preventDefault());
+
+function shuffleArray(array) { 
+    for (let i = array.length - 1; i > 0; i--) { 
+        const j = Math.floor(Math.random() * (i + 1)); 
+        [array[i], array[j]] = [array[j], array[i]]; 
+    } 
+}
+
+function initQuizData() {
+    if (!rawData || rawData.length === 0) return;
+    let tempArray = JSON.parse(JSON.stringify(rawData));
+    shuffleArray(tempArray); 
+    quizData = tempArray.map((item, index) => {
+        let correctText = item.options[item.answer];
+        let hasLetterRef = item.options.some(o => /\b[A-D]\s*&\s*[A-D]\b/i.test(o) || /all of the above/i.test(o));
+        if (!hasLetterRef) {
+            shuffleArray(item.options);
+        }
+        return { 
+            rule: item.rule || "Grammar Rule", 
+            originalQ: item.q, 
+            q: `${index + 1}. ` + item.q.replace(/^\d+\.\s*/, ''), 
+            options: item.options, 
+            answer: item.options.indexOf(correctText),
+            correctText: correctText,
+            zatona: item.zatona || item.rule
+        };
+    });
+}
+
+function updateChromaShift() {
+    let themesCount = 5;
+    let itemsPerTheme = Math.ceil(quizData.length / themesCount);
+    let levelIndex = Math.floor(currentQuestion / itemsPerTheme); 
+    if(levelIndex > 4) levelIndex = 4;
+    document.body.className = `theme-${levelIndex + 1}`;
+}
+
+function selectAvatar(el, avatar) { 
+    document.querySelectorAll('.avatar-option').forEach(o => o.classList.remove('selected')); 
+    if(el) el.classList.add('selected'); 
+    selectedAvatar = avatar; 
+}
+
+function toggleTimerView() { 
+    const timerText = document.getElementById("timer-text");
+    if(timerText) timerText.classList.toggle("hidden-timer"); 
+}
+
+function startQuiz() {
+    try {
+        const nameInput = document.getElementById("studentName");
+        const input = nameInput ? nameInput.value.trim() : "";
+        if (!input) { 
+            alert("لازم تكتب اسمك الثلاثي الأول عشان تبدأ التحدي!"); 
+            if(nameInput) nameInput.focus();
+            return; 
+        }
+        studentName = input; 
+        initAudio();
+        initQuizData(); 
+        
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const timerContainer = document.getElementById("timer-container");
+        const eyeContainer = document.getElementById("eye-care-container");
+
+        if(startScreen) startScreen.style.display = "none";
+        if(quizScreen) quizScreen.style.display = "block";
+        if(timerContainer) timerContainer.style.display = "flex";
+        if(eyeContainer) eyeContainer.style.display = "flex";
+        
+        const hudAvatar = document.getElementById("hud-avatar");
+        const hudName = document.getElementById("hud-name");
+        const hudMovingAvatar = document.getElementById("hud-moving-avatar");
+        const printDocStudent = document.getElementById("print-doc-student");
+        const resAvatar = document.getElementById("res-avatar");
+
+        if(hudAvatar) hudAvatar.innerText = selectedAvatar;
+        if(hudName) hudName.innerText = studentName;
+        if(hudMovingAvatar) hudMovingAvatar.innerText = selectedAvatar;
+        if(printDocStudent) printDocStudent.innerText = studentName;
+        if(resAvatar) resAvatar.innerText = selectedAvatar;
+
+        totalSeconds = quizData.length * 240; 
+        if (!isTimeAttack) {
+            let m = Math.floor(totalSeconds / 60), s = totalSeconds % 60;
+            const timerText = document.getElementById("timer-text");
+            if(timerText) timerText.innerText = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+        }
+
+        loadQuestion();
+    } catch (error) { console.error(error); }
+}
+
+function loadQuestion() {
+    if (typeInterval) clearInterval(typeInterval);
+    if (timerInterval) clearInterval(timerInterval);
+    updateChromaShift();
+    
+    if(isTimeAttack) { 
+        qTimeLeft = timeAttackLevel; 
+        const timerBox = document.getElementById("timer-box");
+        const timerText = document.getElementById("timer-text");
+        if(timerBox) timerBox.classList.remove("danger"); 
+        if(timerText) timerText.innerText = `00:${qTimeLeft < 10 ? '0' + qTimeLeft : qTimeLeft}`; 
+    }
+
+    const item = quizData[currentQuestion];
+    const optionsList = document.getElementById("options-list");
+    
+    if(optionsList) {
+        optionsList.innerHTML = "";
+        item.options.forEach((opt, oIndex) => {
+            const div = document.createElement("div"); 
+            div.className = "option-item";
+            if (userAnswers[currentQuestion] === oIndex) div.classList.add("selected");
+            const letter = String.fromCharCode(65 + oIndex);
+            const letterDiv = document.createElement("div");
+            letterDiv.className = "opt-letter";
+            letterDiv.innerText = letter;
+            const textDiv = document.createElement("div");
+            textDiv.className = "opt-text";
+            textDiv.style.direction = "ltr";
+            textDiv.innerText = opt;
+            div.appendChild(letterDiv);
+            div.appendChild(textDiv);
+            div.onclick = () => selectOption(oIndex);
+            optionsList.appendChild(div);
+        });
+    }
+
+    const qTextContent = document.getElementById("question-text-content");
+    if(qTextContent) qTextContent.innerText = item.q;
+
+    const progCount = document.getElementById("progress-count");
+    if(progCount) progCount.innerText = `Q: ${currentQuestion + 1} / ${quizData.length}`;
+    
+    let percentProgress = Math.round(((currentQuestion + 1) / quizData.length) * 100);
+    const energyBar = document.getElementById("energy-bar");
+    if(energyBar) energyBar.style.width = `${percentProgress}%`;
+
+    const prevBtn = document.getElementById("prev-btn");
+    if(prevBtn) {
+        prevBtn.disabled = currentQuestion === 0;
+        if(isTimeAttack) prevBtn.style.display = "none";
+    }
+
+    const nextBtn = document.getElementById("next-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    if(nextBtn) nextBtn.style.display = (currentQuestion === quizData.length - 1) ? "none" : "inline-flex";
+    if(submitBtn) submitBtn.style.display = (currentQuestion === quizData.length - 1) ? "inline-flex" : "none";
+    
+    startTimer();
+}
+
+function selectOption(oIndex) { 
+    userAnswers[currentQuestion] = oIndex; 
+    const optionsList = document.getElementById("options-list"); 
+    if(optionsList) {
+        Array.from(optionsList.children).forEach((child, i) => { 
+            if(i === oIndex) child.classList.add("selected"); 
+            else child.classList.remove("selected"); 
+        }); 
+    }
+}
+
+function nextQuestion(force = false) {
+    if (!force && userAnswers[currentQuestion] === undefined) { 
+        alert("لازم تختار إجابة الأول عشان تكمل يا بطل!"); 
+        return; 
+    }
+    if (currentQuestion < quizData.length - 1) { 
+        currentQuestion++; 
+        if (currentQuestion % 4 === 0 && currentQuestion !== 0) triggerTeacherCheer(); 
+        loadQuestion(); 
+    }
+}
+
+function prevQuestion() { 
+    if (currentQuestion > 0) { 
+        currentQuestion--; 
+        loadQuestion(); 
+    } 
+}
+
+function togglePause() {
+    const pauseModal = document.getElementById('pause-modal');
+    if (isPaused) { 
+        isPaused = false; 
+        if(pauseModal) pauseModal.style.display = 'none'; 
+        startTimer(); 
+    } else {
+        if (pauseCount >= 3) { 
+            alert("خلاص استخدمت كل محاولات الإيقاف المؤقت (3 من 3)!"); 
+            return; 
+        }
+        isPaused = true; 
+        pauseCount++; 
+        if(timerInterval) clearInterval(timerInterval);
+        
+        const pauseMsg = document.getElementById('pause-count-msg');
+        if(pauseMsg) pauseMsg.innerText = `استخدمت (${pauseCount} من 3) محاولات الإيقاف المؤقت.`;
+        if(pauseModal) pauseModal.style.display = 'flex';
+    }
+}
+
+function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+        if (isPaused) return;
+        if(isTimeAttack) {
+            qTimeLeft--;
+            const timerText = document.getElementById("timer-text");
+            const timerBox = document.getElementById("timer-box");
+            if(timerText) timerText.innerText = `00:${qTimeLeft < 10 ? '0' + qTimeLeft : qTimeLeft}`;
+            if (qTimeLeft <= 5 && qTimeLeft > 0) {
+                if(timerBox) timerBox.classList.add("danger");
+                if(qTimeLeft === 5) soundWrongTime();
+                const appContainer = document.getElementById("app-container");
+                if(appContainer) {
+                    appContainer.classList.add("shake-active");
+                    setTimeout(()=> appContainer.classList.remove("shake-active"), 400);
+                }
+            } else if (qTimeLeft > 5) { 
+                if(timerBox) timerBox.classList.remove("danger"); 
+            }
+            if (qTimeLeft <= 0) { 
+                soundWrongTime();
+                if(userAnswers[currentQuestion] === undefined) { userAnswers[currentQuestion] = -1; } 
+                if(currentQuestion < quizData.length - 1) { nextQuestion(true); } 
+                else { calculateScore(); } 
+            }
+        } else {
+            totalSeconds--;
+            let m = Math.floor(totalSeconds / 60), s = totalSeconds % 60;
+            const timerText = document.getElementById("timer-text");
+            const timerBox = document.getElementById("timer-box");
+            if(timerText) timerText.innerText = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+            if (totalSeconds <= 300) { 
+                if(timerBox) timerBox.classList.add("danger"); 
+                if(totalSeconds === 300) soundWrongTime();
+                if(totalSeconds % 2 === 0 && timerBox) { 
+                    timerBox.classList.add("shake-active"); 
+                    setTimeout(()=> timerBox.classList.remove("shake-active"), 400); 
+                } 
+            } else { 
+                if(timerBox) timerBox.classList.remove("danger"); 
+            }
+            if (totalSeconds <= 0) { 
+                if(timerInterval) clearInterval(timerInterval); 
+                soundWrongTime();
+                calculateScore(); 
+            }
+        }
+    }, 1000);
+}
+
+function escapeHTML(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function calculateScore() {
+    if(isSubmitting) return; 
+    isSubmitting = true;
+    try {
+        if (timerInterval) clearInterval(timerInterval);
+        
+        const startBody = document.getElementById("start-body");
+        const timerContainer = document.getElementById("timer-container");
+        const eyeContainer = document.getElementById("eye-care-container");
+        const resultScreen = document.getElementById("result-screen");
+
+        if(startBody) startBody.style.display = "none";
+        if(timerContainer) timerContainer.style.display = "none";
+        if(eyeContainer) eyeContainer.style.display = "none";
+        if(resultScreen) resultScreen.style.display = "block";
+        window.scroll({ top: 0, left: 0 });
+
+        let score = 0; 
+        const reviewList = document.getElementById("review-list"); 
+        if(reviewList) reviewList.innerHTML = "";
+        
+        let printQList = document.getElementById("print-q-list"); 
+        if(printQList) printQList.innerHTML = "";
+        
+        let omrGrid = document.getElementById("omr-grid"); 
+        if(omrGrid) omrGrid.innerHTML = "";
+
+        let wrongAnswersHTML = ""; 
+        let ruleMistakes = {};
+
+        quizData.forEach((item, index) => {
+            let userOptText = "لم يتم الحل ❌"; 
+            let emailUserOptText = "Not answered ❌";
+            if (userAnswers[index] !== undefined && userAnswers[index] !== -1) { 
+                userOptText = item.options[userAnswers[index]]; 
+                emailUserOptText = item.options[userAnswers[index]]; 
+            }
+            const correctOpt = item.correctText || item.options[item.answer];
+            const isCorrect = (userAnswers[index] !== undefined && userAnswers[index] !== -1) && (item.options[userAnswers[index]] === correctOpt);
+            
+            if (isCorrect) { score++; } 
+            else { ruleMistakes[item.rule] = (ruleMistakes[item.rule] || 0) + 1; }
+
+            if (!isCorrect) {
+                wrongAnswersHTML += `<div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 2px solid rgba(251, 113, 133, 0.2);">
+                    <div style="direction: ltr; text-align: left; font-weight: bold; color: #FB923C; margin-bottom: 8px; font-size: 16px;">Q: ${escapeHTML(item.originalQ)}</div>
+                    <div style="direction: ltr; text-align: left; color: #FB7185; font-size: 15px; margin-bottom: 4px;">❌ Student's Answer: ${escapeHTML(emailUserOptText)}</div>
+                    <div style="direction: ltr; text-align: left; color: #10B981; font-size: 15px; margin-bottom: 10px;">✅ Correct Answer: ${escapeHTML(correctOpt)}</div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 6px; border-left: 4px solid #FB923C;">
+                        <div style="direction: ltr; text-align: left; color: #A8A29E; font-family: 'Outfit'; font-size: 14px; margin-bottom: 8px;">💡 Explanation: ${escapeHTML(item.rule)}</div>
+                        <div style="width: 100%; height: 1px; background: rgba(255,255,255,0.05); border-bottom: 1px dashed rgba(251, 146, 60, 0.2); margin: 8px 0;"></div>
+                        <div style="direction: rtl; text-align: right; color: #FFF; font-family: 'Cairo'; font-size: 14px; font-weight: bold; margin-top: 8px;">✨ الزتونة: ${escapeHTML(item.zatona)}</div>
+                    </div>
+                </div>`;
+            }
+
+            /* Print Master Engine Data Injection */
+            let printOptionsHTML = '<div class="print-options-grid">';
+            item.options.forEach((opt, idx) => {
+                let isCorrectOptClass = (opt === correctOpt) ? 'is-correct-opt' : '';
+                printOptionsHTML += `<div class="print-opt-item ${isCorrectOptClass}"><div class="print-opt-letter">${String.fromCharCode(65 + idx)}</div><div class="print-opt-text">${escapeHTML(opt)}</div></div>`;
+            });
+            printOptionsHTML += '</div>';
+
+            let printItemHTML = `
+                <div class="print-q-item ${isCorrect ? 'ans-correct' : 'ans-wrong'}">
+                    <div class="print-q-text">${escapeHTML(item.q)}</div>
+                    ${printOptionsHTML}
+                    <div class="print-rule-box">💡 الزتونة: ${escapeHTML(item.zatona)}</div>
+                </div>
+            `;
+            if(printQList) printQList.innerHTML += printItemHTML;
+
+            let omrRowHTML = `<div class="omr-row"><div class="omr-q-num">${index + 1}.</div><div class="omr-bubbles">`;
+            for(let b=0; b<4; b++){
+                omrRowHTML += `<div class="omr-bubble">${String.fromCharCode(65 + b)}</div>`;
+            }
+            omrRowHTML += `</div></div>`;
+            if(omrGrid) omrGrid.innerHTML += omrRowHTML;
+
+            const div = document.createElement("div");
+            div.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+            div.innerHTML = `
+                <div style="font-weight:800; font-size:16px; margin-bottom:8px; direction: ltr; color: var(--text-main);">${escapeHTML(item.q)}</div>
+                <div class="ui-ans-box">
+                    <div style="direction: rtl; color: var(--text-muted);">إجابتك: <div style="color:${isCorrect?'var(--success-color)':'var(--error-color)'}; direction: ltr; display: inline-block; font-weight: 800;">${escapeHTML(userOptText)}</div></div>
+                    ${!isCorrect ? `<div style="color:var(--success-color); font-weight:800; margin-top:4px; direction: rtl;">الإجابة الصحيحة: <div style="direction: ltr; display: inline-block;">${escapeHTML(correctOpt)}</div></div>` : ''}
+                </div>
+                <div class="explanation-box">
+                    <div style="direction: ltr; text-align: left; color: var(--text-muted); font-family: 'Outfit'; font-size: 16px; font-weight: 600; line-height: 1.6;">💡 Explanation: ${escapeHTML(item.rule)}</div>
+                    <div style="width: 100%; height: 1px; background: rgba(255,255,255,0.06); border-bottom: 1px dashed rgba(255,255,255,0.12); margin: 4px 0;"></div>
+                    <div style="direction: rtl; text-align: right; color: #FFF; font-weight: 700; font-size: 16px; line-height: 1.7;">✨ الزتونة: ${escapeHTML(item.zatona)}</div>
+                </div>
+            `;
+            if(reviewList) reviewList.appendChild(div);
+        });
+
+        const percent = Math.round((score / quizData.length) * 100);
+        window.finalScore = score; 
+        window.finalPercent = percent;
+
+        let weakestRule = "لا يوجد أخطاء 🏆"; 
+        let maxMistakes = 0;
+        for (let r in ruleMistakes) { 
+            if (ruleMistakes[r] > maxMistakes) { 
+                maxMistakes = ruleMistakes[r]; 
+                weakestRule = r; 
+            } 
+        }
+        if(wrongAnswersHTML === "") wrongAnswersHTML = "الطالب قفل التقييم بامتياز! مفيش ولا غلطة 🏆";
+
+        document.body.className = "theme-1"; 
+        
+        const resName = document.getElementById("res-name");
+        const printScoreOut = document.getElementById("print-score-out");
+        const scorePercentage = document.getElementById("score-percentage");
+        const scorePercentText = document.getElementById("score-percent-text");
+        const scoreDetails = document.getElementById("score-details");
+        const badgeAwardBox = document.getElementById("badge-award-box");
+        const certBtn = document.getElementById("cert-btn");
+
+        if(resName) resName.innerText = studentName;
+        if(printScoreOut) printScoreOut.innerText = `${score} / ${quizData.length}`;
+        if(scorePercentage) scorePercentage.innerText = `${score} / ${quizData.length}`;
+        if(scorePercentText) scorePercentText.innerText = `Accuracy: ${percent}%`;
+        
+        let modTxt = isTimeAttack ? " (Time Attack 🔥)" : "";
+        if(scoreDetails) scoreDetails.innerText = `عاش يا بطل! تم تسليم التحدي بنجاح ${modTxt}`;
+
+        let badge = percent >= 90 ? "👑 النخبة (Elite)" : percent >= 75 ? "🔥 أداء متميز (Pro)" : "🌱 محاولة مبشرة (Challenger)";
+        if(badgeAwardBox) badgeAwardBox.innerText = badge;
+        
+        if (percent >= 80 && certBtn) certBtn.style.display = "inline-flex";
+
+        try { soundBossWin(); } catch(e){}
+        try { setTimeout(() => initScratchCard(), 60); } catch(e){}
+        try { 
+            let confColor = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#FB923C'; 
+            if (percent >= 80 && typeof confetti === 'function') {
+                confetti({ particleCount: 300, spread: 150, origin: { y: 0.6 }, colors: ['#0B0705', confColor, '#FFF7ED'], zIndex: 999999 }); 
+            }
+        } catch(e){}
+
+        try {
+            let usedTime = isTimeAttack ? "Time Attack" : ((quizData.length * 240) - totalSeconds) + "s";
+            let payload = new URLSearchParams({ 
+                examName: EXAM_TITLE, 
+                studentName: studentName, 
+                score: `${score} / ${quizData.length}`, 
+                percentage: percent, 
+                date: new Date().toLocaleString('en-GB'), 
+                timeSpent: usedTime, 
+                wrongAnswers: wrongAnswersHTML, 
+                cheatWarnings: cheatWarningsCount, 
+                weakestRule: weakestRule 
+            });
+            fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: payload }).catch(err => {});
+        } catch(e){}
+
+    } catch(e) { 
+        console.error("Score calculation error: ", e);
+        const qs = document.getElementById("quiz-screen");
+        const rs = document.getElementById("result-screen");
+        if(qs) qs.style.display = "none";
+        if(rs) rs.style.display = "block";
+        document.getElementById("score-percentage").innerText = "تم التسليم";
+        document.getElementById("score-details").innerText = "تم حفظ التقييم بنجاح.";
+    }
+}
+
+function shareToParentWhatsApp() { 
+    let txt = `👨‍👩‍👧 تقرير أداء - التحدي الأكبر\n👤 الطالب: ${studentName}\n📊 النسبة: ${window.finalPercent}%\n✨ تحت إشراف مستر أيمن كامل.`; 
+    window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank'); 
+}
+function shareToTeacherWhatsApp() { 
+    let txt = `👨‍🏫 تقرير تسليم - التحدي الأكبر\n👤 الطالب: ${studentName}\n🎯 الدرجة: ${window.finalScore} / ${quizData.length}\n📊 النسبة: ${window.finalPercent}%`; 
+    window.open(`https://wa.me/201284749899?text=${encodeURIComponent(txt)}`, '_blank'); 
+}
+
+function downloadCertificate() {
+    try {
+        const canvas = document.createElement('canvas'); 
+        canvas.width = 1000; 
+        canvas.height = 700; 
+        const ctx = canvas.getContext('2d');
+        let accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#FB923C';
+        
+        ctx.fillStyle = '#0B0705'; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.save(); 
+        ctx.translate(canvas.width / 2, canvas.height / 2); 
+        ctx.rotate(-Math.PI / 6); 
+        ctx.globalAlpha = 0.04; 
+        ctx.font = "bold 110px 'Outfit'"; 
+        ctx.fillStyle = accent; 
+        ctx.textAlign = "center"; 
+        ctx.textBaseline = "middle"; 
+        ctx.fillText("MR. AYMAN KAMEL", 0, -60); 
+        ctx.fillText("ELITE MASTERY", 0, 70); 
+        ctx.restore();
+        
+        ctx.strokeStyle = accent; 
+        ctx.lineWidth = 10; 
+        ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60); 
+        ctx.globalAlpha = 0.25; 
+        ctx.lineWidth = 3; 
+        ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84); 
+        ctx.globalAlpha = 1.0;
+        
+        ctx.textAlign = "center"; 
+        ctx.fillStyle = accent; 
+        ctx.font = "bold 45px 'Outfit'"; 
+        ctx.fillText("✨ Certificate of Ultimate Mastery ✨", canvas.width / 2, 120);
+        
+        ctx.fillStyle = "#A8A29E"; 
+        ctx.font = "30px 'Outfit'"; 
+        ctx.fillText("This prestigious document is awarded to the elite student:", canvas.width / 2, 220);
+        
+        ctx.fillStyle = "#FFF7ED"; 
+        ctx.font = "bold 65px 'Cairo'"; 
+        ctx.fillText(studentName, canvas.width / 2, 320);
+        
+        ctx.fillStyle = "#A8A29E"; 
+        ctx.font = "25px 'Outfit'"; 
+        ctx.fillText(`For successfully decoding the "Elite Challenge" with an accuracy of`, canvas.width / 2, 420);
+        
+        ctx.fillStyle = "#10B981"; 
+        ctx.font = "bold 55px 'Outfit'"; 
+        ctx.fillText(`${window.finalScore} / ${quizData.length}  (${window.finalPercent}%)`, canvas.width / 2, 500);
+        
+        ctx.fillStyle = accent; 
+        ctx.font = "22px 'Outfit'"; 
+        ctx.fillText("System Architect: Mr. Ayman Kamel", canvas.width / 2, 600);
+        
+        let d = new Date(); 
+        ctx.font = "18px 'Outfit'"; 
+        ctx.fillText("Issue Date: " + d.toLocaleDateString('en-GB'), canvas.width / 2, 640);
+        
+        ctx.globalAlpha = 0.6; 
+        ctx.textAlign = "left"; 
+        ctx.font = "16px 'Outfit'"; 
+        ctx.fillText("ID: CPR-" + d.getFullYear() + "-" + Math.floor(Math.random()*90000+10000), 55, 655); 
+        ctx.globalAlpha = 1.0;
+        
+        const link = document.createElement('a'); 
+        link.download = `Elite_Mastery_${studentName}.png`; 
+        link.href = canvas.toDataURL('image/png'); 
+        link.click();
+    } catch(e){}
+}
+</script>
+</body>
+</html>
