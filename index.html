@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Theme Name: Aether Slate (Titanium V.Max V4 - Clean Result Edition) -->
+    <title>🌟 التحدي الأكبر 🚀</title>
+
+    <meta property="og:title" content="🌟 التحدي الأكبر 🚀">
+    <meta property="og:description" content="تحدي استثنائي مصمم لقياس تركيزك الحقيقي وقوة ملاحظتك في أدق التفاصيل تحت الضغط. هل تقبل التحدي؟">
+    <meta property="og:image" content="https://dummyimage.com/1200x630/050911/60A5FA.png&text=Elite+Challenge">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js" async></script>
+    
+    <style>
+        /* ========================================================
+           💎 UI THEME: Aether Slate (Titanium V.Max V4)
+           ======================================================== */
+        :root {
+            --bg-dark: #050911;
+            --glass-bg: rgba(13, 21, 38, 0.84);
+            --glass-border: rgba(96, 165, 250, 0.28);
+            --text-main: #EFF6FF;
+            --text-muted: #94A3B8;
+            --q-font-size: 22px;
+            --error-color: #FB7185;
+            --success-color: #10B981;
+            --accent: #60A5FA;
+            --accent-glow: rgba(96, 165, 250, 0.44);
+            --card-bg: rgba(23, 35, 61, 0.64);
+            --input-bg: rgba(5, 9, 17, 0.88);
+        }
+
+        /* 🌈 Dynamic Chroma Shifts (5 Worlds) */
+        body.theme-1 { --accent: #60A5FA; --accent-glow: rgba(96, 165, 250, 0.44); }
+        body.theme-2 { --accent: #34D399; --accent-glow: rgba(52, 211, 153, 0.44); }
+        body.theme-3 { --accent: #A78BFA; --accent-glow: rgba(167, 139, 250, 0.44); }
+        body.theme-4 { --accent: #FBBF24; --accent-glow: rgba(251, 191, 36, 0.44); }
+        body.theme-5 { --accent: #FB7185; --accent-glow: rgba(251, 113, 133, 0.44); }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body, .main-container, .review-item, .explanation-box, .print-options-grid, .glass-panel, .accent-text, .btn, .timer-box, .badge-award { 
+            -webkit-user-select: none !important; 
+            -moz-user-select: none !important; 
+            -ms-user-select: none !important; 
+            user-select: none !important; 
+            transition: 0.5s ease;
+        }
+        input#studentName { 
+            -webkit-user-select: auto !important; 
+            -moz-user-select: auto !important; 
+            -ms-user-select: auto !important; 
+            user-select: auto !important; 
+            pointer-events: auto !important;
+        }
+
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding: 20px 10px; overflow-x: hidden; }
+
+        .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 40px 40px; }
+        .bg-orb { position: fixed; top: -12%; left: 50%; transform: translateX(-50%); width: 70vw; height: 70vw; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); z-index: 0; filter: blur(140px); pointer-events: none; }
+
+        .main-container { width: 100%; max-width: 850px; margin: 0 auto; background: var(--glass-bg); backdrop-filter: blur(25px); border-radius: 24px; border: 1px solid var(--glass-border); box-shadow: 0 0 50px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.06); display: flex; flex-direction: column; position: relative; z-index: 10; }
+
+        .shake-active { animation: shakeAlert 0.4s both; }
+        @keyframes shakeAlert { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-6px); } }
+
+        header { padding: 75px 20px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; border-bottom: 1px solid rgba(255,255,255,0.06); position: relative; }
+        
+        .top-bar-controls { position: absolute; top: 20px; left: 0; width: 100%; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; z-index: 20; direction: ltr !important; }
+        .left-controls, .right-controls, .time-controls, .eye-care-controls { display: flex; align-items: center; gap: 8px; }
+        
+        header img { 
+            width: 115px; height: 115px; object-fit: contain; 
+            background-color: #FFFFFF !important; padding: 6px; 
+            border-radius: 50%; border: 3px solid var(--accent); 
+            box-shadow: 0 0 28px var(--accent-glow); 
+            cursor: pointer; flex-shrink: 0; aspect-ratio: 1/1; 
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            -webkit-user-select: none !important; user-select: none !important;
+        }
+        header img:hover { transform: scale(1.08) rotate(5deg); }
+
+        header h1 { font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 900; margin: 10px 0 0; direction: ltr; text-shadow: 0 2px 10px rgba(0,0,0,0.8); color: #FFF; }
+        header .job-title { font-size: 15px; font-weight: 800; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; direction: ltr; }
+        header .slogan { font-family: 'Outfit', sans-serif; font-size: 16px; font-style: italic; color: var(--accent); margin: 5px 0 10px 0; direction: ltr; unicode-bidi: isolate; text-shadow: 0 0 15px var(--accent-glow); }
+        .vip-phone { background: linear-gradient(135deg, var(--accent), #0D1526); color: #FFF; font-family: 'Outfit', sans-serif; padding: 8px 28px; border-radius: 30px; font-weight: 900; font-size: 16px; letter-spacing: 2px; box-shadow: 0 0 20px var(--accent-glow); direction: ltr; border: 1px solid rgba(255,255,255,0.12); margin-top: 5px; }
+
+        .timer-box { background: var(--input-bg); color: var(--accent); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 0 16px; height: 44px; display: flex; align-items: center; font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.8); letter-spacing: 1px; }
+        .time-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-right: 8px; animation: blink 1s infinite; box-shadow: 0 0 10px var(--accent); }
+        .timer-box.danger { color: var(--error-color); border-color: var(--error-color); box-shadow: 0 0 15px rgba(251,113,133,0.45); }
+        .timer-box.danger .time-dot { background: var(--error-color); box-shadow: 0 0 10px var(--error-color); }
+        .hidden-timer { color: transparent !important; box-shadow: none; border-color: transparent; }
+        
+        .icon-btn { background: var(--input-bg); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; width: 44px; height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; outline: none; transition: 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.8); }
+        .icon-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(255,255,255,0.06); box-shadow: 0 0 15px var(--accent-glow); }
+
+        /* Smart Cheers */
+        .cheer-wrapper { position: fixed; top: -140px; right: 20px; z-index: 99999; pointer-events: none; transition: top 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width: 90vw; }
+        .cheer-wrapper.show { top: 20px; }
+        .cheer-bubble { background: var(--input-bg); backdrop-filter: blur(20px); border-radius: 16px; padding: 16px 22px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 15px; border: 1px solid rgba(255,255,255,0.12); border-right: 5px solid var(--accent); box-shadow: 0 20px 40px rgba(0,0,0,0.9); direction: rtl; }
+        .cheer-bubble img { grid-column: 2; grid-row: 1 / span 3; width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--accent); background: #FFFFFF !important; padding: 4px; object-fit: contain; aspect-ratio: 1/1; }
+        .cheer-en { font-family:'Outfit', sans-serif; font-size:15px; font-weight:900; direction:ltr; text-align:left; color: #FFF; }
+        .cheer-separator { grid-column: 1; width: 100%; height: 1px; background: rgba(255,255,255,0.08); border-bottom: 1px dashed rgba(255,255,255,0.15); margin: 6px 0; }
+        .cheer-ar { font-family:'Cairo', sans-serif; font-size:14px; font-weight:800; color:var(--accent); direction:rtl; text-align:right; }
+
+        @keyframes blink { 0%, 100% {opacity:1;} 50% {opacity:0.2;} }
+
+        .content-body, #result-screen { padding: 40px 30px; flex: 1; position: relative; }
+        #start-screen { text-align: center; }
+        .welcome-card { background: var(--card-bg); border-radius: 20px; padding: 42px 25px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+        .welcome-card h3 { font-size: 26px; font-weight: 900; color: var(--accent); margin-bottom: 18px; text-shadow: 0 0 15px var(--accent-glow); }
+        .welcome-card p { font-size: 16px; line-height: 1.9; color: var(--text-main); font-weight: 600; }
+        
+        .ta-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+        .ta-btn { background: var(--input-bg); color: var(--text-muted); border: 2px solid rgba(255,255,255,0.1); padding: 16px; font-size: 16px; border-radius: 14px; font-weight: 800; font-family: 'Outfit', 'Cairo'; cursor: pointer; transition: 0.3s; }
+        .ta-btn.active { background: rgba(255,255,255,0.06); color: var(--accent); border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); transform: scale(1.02); }
+
+        .avatar-grid { display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 15px; flex-wrap: nowrap; overflow-x: auto; padding: 15px 5px 25px 5px; }
+        .avatar-option { font-size: 34px; padding: 14px 20px; background: var(--input-bg); border-radius: 16px; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 12px rgba(0,0,0,0.6); transition: 0.3s; flex-shrink: 0; }
+        .avatar-option.selected { background: rgba(255,255,255,0.1); border-color: var(--accent); box-shadow: 0 0 25px var(--accent-glow); transform: scale(1.1) translateY(-5px); }
+
+        .input-group input { width: 100%; padding: 22px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.15); background: var(--input-bg); color: var(--text-main); font-size: 18px; outline: none; margin-bottom: 30px; font-weight: 800; text-align: center; box-shadow: inset 0 2px 8px rgba(0,0,0,0.9); transition: 0.3s; }
+        .input-group input:focus { border-color: var(--accent); box-shadow: inset 0 2px 8px rgba(0,0,0,0.9), 0 0 20px var(--accent-glow); }
+        .input-group input::placeholder { color: #64748B; }
+
+        #quiz-screen, #result-screen { display: none; }
+        
+        .hud-progress-wrapper { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 20px 24px 30px; margin-bottom: 35px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); position: relative; }
+        .hud-progress-wrapper::before { content: ''; position: absolute; top: 0; right: 0; width: 6px; height: 100%; background: var(--accent); border-radius: 0 16px 16px 0; box-shadow: 0 0 15px var(--accent-glow); }
+        .hud-stats { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; direction: rtl; flex-wrap: wrap; gap: 10px; }
+        .hud-student { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 17px; color: #FFF; }
+        .hud-student .avatar-ring { background: var(--input-bg); border: 2px solid var(--accent); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px var(--accent-glow); font-size: 24px; flex-shrink: 0; }
+        .hud-counter { font-family: 'Outfit'; font-weight: 900; font-size: 18px; color: var(--accent); direction: ltr; text-shadow: 0 0 10px var(--accent-glow); }
+        .hud-bar-container { margin-top: 30px; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; position: relative; direction: ltr; margin-right: 25px; margin-left: 25px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.9); }
+        .hud-bar-fill { position: relative; height: 100%; background: linear-gradient(90deg, var(--accent), #DBEAFE); width: 0%; transition: width 0.6s ease; border-radius: 4px; box-shadow: 0 0 15px var(--accent-glow); }
+        .hud-avatar-runner { position: absolute; right: -22px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; background: var(--input-bg); border: 2px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 15px var(--accent-glow); flex-shrink: 0; z-index: 5; transition: 0.6s ease; }
+
+        .station-card { background: var(--card-bg); padding: 40px 30px; border-radius: 20px; margin-bottom: 35px; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 15px 35px rgba(0,0,0,0.6); }
+        .question-text { display: flex; align-items: center; gap: 20px; margin-bottom: 40px; direction: ltr; width: 100%; }
+        /* 🛡️ BULLETPROOF ENCAPSULATION */
+        .question-text-wrapper { flex: 1; font-family: 'Outfit'; font-size: var(--q-font-size); font-weight: 800; line-height: 1.7; transition: 0.3s; width: 100%; display: block; text-align: left; direction: ltr; color: #FFF; }
+        
+        .options-list { display: flex; flex-direction: column; gap: 18px; direction: ltr; }
+        .option-item { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.06); border-left: 5px solid #334155; border-radius: 14px; padding: 20px 24px; cursor: pointer; display: flex; align-items: center; gap: 20px; transition: 0.2s; }
+        .option-item.selected { background: rgba(255,255,255,0.08); border-color: var(--accent); border-left: 6px solid var(--accent); box-shadow: 0 0 25px var(--accent-glow); }
+        .opt-letter { background: var(--input-bg); color: var(--accent); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Outfit'; font-weight: 900; font-size: 18px; border: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
+        .option-item.selected .opt-letter { background: var(--accent); color: #050911; border-color: var(--accent); text-shadow: none; }
+        .opt-text { font-family: 'Outfit'; font-weight: 600; font-size: 19px; color: var(--text-muted); direction: ltr; text-align: left; }
+        .option-item.selected .opt-text { color: #FFF; }
+
+        .action-btns { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 20px; direction: ltr; }
+        .btn { padding: 20px 30px; border-radius: 16px; font-weight: 900; font-size: 17px; border: 1px solid var(--accent); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Outfit', 'Cairo'; text-transform: uppercase; transition: 0.3s; }
+        .btn-outline { background: transparent; color: #FFF; border-color: rgba(255,255,255,0.15); }
+        .btn-outline:hover:not(:disabled) { background: rgba(255,255,255,0.06); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 25px var(--accent-glow); }
+        .btn-prev { min-width: 140px; border-color: rgba(255,255,255,0.08); color: var(--text-muted); }
+        .btn-prev:hover:not(:disabled) { border-color: var(--text-main); color: var(--text-main); background: rgba(255,255,255,0.05); }
+        .btn-prev:disabled { opacity: 0.3; cursor: not-allowed; }
+        .btn-solid { background: linear-gradient(135deg, var(--accent), #0D1526); color: #FFFFFF; box-shadow: 0 0 30px var(--accent-glow); flex: 1; font-size: 19px; }
+        .btn-solid:hover { transform: translateY(-3px); box-shadow: 0 0 40px var(--accent-glow); }
+
+        .score-card { background: var(--card-bg); border-radius: 24px; padding: 50px 25px; text-align: center; margin-bottom: 40px; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+        .score-circle { width: 240px; height: 240px; border-radius: 50%; margin: 0 auto 30px; display: flex; align-items: center; justify-content: center; font-family: 'Outfit'; font-size: 62px; font-weight: 900; color: #FFF; background: linear-gradient(135deg, var(--accent), #050911); border: 12px solid var(--bg-dark); box-shadow: 0 0 50px var(--accent-glow), 0 0 0 5px var(--accent); direction: ltr; }
+        #score-percent-text { font-family: 'Outfit'; font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 15px; direction: ltr; }
+        
+        #student-display-name { font-size: 24px; font-weight: 900; color: #FFF; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .result-avatar { font-size: 28px; background: var(--input-bg); border: 2px solid var(--accent); border-radius: 50%; width: 50px; height: 50px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 0 15px var(--accent-glow); }
+        
+        .scratch-container { position: relative; display: inline-block; margin-top: 10px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 35px rgba(0,0,0,0.9); border: 1px solid rgba(255,255,255,0.12); }
+        .badge-award { display: inline-block; background: linear-gradient(135deg, var(--accent), #050911); color: #FFFFFF; padding: 24px 40px; font-weight: 900; font-size: 24px; min-width: 320px; min-height: 85px; font-family: 'Outfit', 'Cairo'; }
+        #scratch-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: crosshair; z-index: 5; }
+
+        .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 50px; }
+        .result-actions .btn { width: 100%; font-size: 15px; padding: 18px; border-radius: 14px; }
+        .btn-full { grid-column: span 2; }
+        .btn-whatsapp { background: #10B981; color: #fff; border-color: #10B981; }
+
+        .review-item { background: var(--card-bg); border-radius: 16px; padding: 30px; margin-bottom: 25px; text-align: left; direction: ltr; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 5px 20px rgba(0,0,0,0.6); page-break-inside: avoid; }
+        .review-item.is-correct { border-left: 6px solid var(--success-color); }
+        .review-item.is-wrong { border-left: 6px solid var(--error-color); }
+        .explanation-box { background: rgba(255,255,255,0.02); border-radius: 12px; padding: 22px; margin-top: 20px; border-right: 4px solid var(--accent); display: flex; flex-direction: column; gap: 12px; border: 1px solid rgba(255,255,255,0.06); }
+        
+        #cheat-modal, #pause-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 9, 17, 0.92); z-index: 999999; align-items: center; justify-content: center; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); }
+        .cheat-content { background: var(--card-bg); padding: 45px 35px; border-radius: 24px; text-align: center; max-width: 90%; width: 500px; border: 2px solid var(--error-color); box-shadow: 0 0 50px rgba(251,113,133,0.35); }
+        .cheat-content h1 { margin-bottom: 18px; font-size: 28px; }
+        .cheat-content p { font-size: 17px; line-height: 1.8; margin-bottom: 25px; white-space: pre-line; }
+
+        /* ========================================================
+           🖨️ PRINT MASTER ENGINE V.MAX (A4, Header, Footer, Watermark)
+           ======================================================== */
+        #print-container { display: none; }
+
+        @media print {
+            @page { size: A4; margin: 0; }
+            body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; }
+            .no-print, #app-container, .bg-orb, .bg-grid, #cheat-modal, #pause-modal { display: none !important; }
+            
+            #print-container { display: block !important; width: 100%; max-width: 210mm; margin: 0 auto; background: transparent; }
+            
+            table.print-table { width: 100%; border-collapse: collapse; }
+            thead.print-thead { display: table-header-group; }
+            tfoot.print-tfoot { display: table-footer-group; }
+            tbody.print-tbody { display: table-row-group; }
+            
+            .header-content { display: flex; align-items: center; gap: 15px; padding: 15mm 15mm 5mm; border-bottom: 2px solid #000; margin-bottom: 5mm; justify-content: flex-start; text-align: left; direction: ltr; }
+            .header-content img { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #000; }
+            .header-content div strong { font-family: 'Outfit'; font-size: 26px; font-weight: 900; display: block; color: #000; line-height: 1.2; text-align: left; }
+            .header-content div span { font-family: 'Outfit'; font-size: 14px; color: #333; text-transform: uppercase; letter-spacing: 1px; text-align: left; display: block; }
+
+            .footer-content { display: flex; justify-content: space-between; align-items: center; padding: 5mm 15mm 15mm; border-top: 2px solid #000; font-family: 'Outfit'; font-weight: bold; font-size: 14px; color: #000; direction: ltr; }
+            .page-number:after { counter-increment: page; content: "Page " counter(page); }
+
+            .print-watermark { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.08; z-index: 9999; pointer-events: none; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; text-align: center; }
+            .print-watermark img { width: 350px; height: 350px; border-radius: 50%; filter: grayscale(100%); display: block; margin: 0 auto; }
+
+            .exam-title-box { text-align: left; direction: ltr; margin-bottom: 10mm; padding: 0 15mm; }
+            .exam-title-box h2 { font-family: 'Outfit'; font-size: 26px; font-weight: 900; color: #000; text-transform: uppercase; margin-bottom: 15px; text-align: left; }
+            .student-info-row { display: flex; align-items: flex-end; justify-content: flex-start; gap: 30px; font-family: 'Outfit', 'Cairo'; font-size: 16px; font-weight: 700; width: 100%; direction: ltr; text-align: left; }
+            .info-field { display: flex; align-items: flex-end; }
+            .name-field { flex: 2.5; }
+            .score-field { flex: 1; }
+            .info-label { margin-right: 10px; white-space: nowrap; padding-bottom: 2px; }
+            .info-line { border-bottom: 2px dotted #000; flex: 1; min-height: 20px; padding-bottom: 2px; text-align: center; color: #000; font-size: 18px; }
+
+            .print-q-container { padding: 0 15mm; }
+            .print-q-item { page-break-inside: avoid; margin-bottom: 22px; font-family: 'Outfit', 'Cairo'; }
+            .print-q-text { font-size: 17px; font-weight: 800; color: #000; margin-bottom: 10px; direction: ltr; text-align: left; display: block; width: 100%; }
+            .print-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; direction: ltr; text-align: left; }
+            .print-opt-item { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #000; }
+            .print-opt-letter { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #000; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0; }
+            .print-rule-box { display: none; }
+
+            /* MODE 1: Blank Exam + OMR */
+            body.print-blank-mode .print-opt-item.is-correct-opt { background: transparent !important; border: none !important; padding: 0 !important; }
+
+            /* MODE 2: Teacher Copy / Model Answer */
+            body.print-notes-mode #print-title-out::after { content: " (Model Answer & Notes)"; font-size: 16px; color: #555; display: block; margin-top: 5px; text-transform: none; }
+            body.print-notes-mode .print-opt-item.is-correct-opt { display: flex !important; background: #f0fdf4 !important; border: 1px solid #16a34a !important; padding: 8px 10px; border-radius: 8px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body.print-notes-mode .print-opt-item.is-correct-opt .print-opt-letter { background: #16a34a !important; color: #fff !important; border-color: #16a34a !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body.print-notes-mode .print-rule-box { display: block !important; background: #f8fafc !important; border: 1px dashed #64748b !important; padding: 12px !important; border-radius: 8px !important; margin-top: 10px !important; font-family: 'Cairo'; font-size: 14px; font-weight: 700; direction: rtl; text-align: right; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body.print-notes-mode .omr-container { display: none !important; }
+
+            /* OMR Bubble Sheet */
+            .omr-container { display: none; page-break-before: always; padding: 10mm 15mm; font-family: 'Outfit'; }
+            body.omr-active .omr-container { display: block !important; }
+            .omr-title { text-align: center; font-size: 24px; font-weight: 900; margin-bottom: 20px; text-transform: uppercase; direction: ltr; }
+            .omr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 25px; direction: ltr; }
+            .omr-row { display: flex; align-items: center; gap: 12px; }
+            .omr-q-num { font-weight: 900; font-size: 15px; width: 28px; text-align: right; }
+            .omr-bubbles { display: flex; gap: 5px; }
+            .omr-bubble { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #000; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; }
+        }
+
+        /* 📱 MOBILE THUMB-FRIENDLY ADJUSTMENTS */
+        @media (max-width: 768px) {
+            body { padding: 12px 6px; }
+            .main-container { border-radius: 20px; }
+            header { padding: 65px 15px 25px; }
+            .top-bar-controls { top: 12px; padding: 0 12px; }
+            header img { width: 90px; height: 90px; margin-top: 15px; }
+            header h1 { font-size: 24px; }
+            .content-body, #result-screen { padding: 25px 16px; }
+            .timer-box { font-size: 15px; height: 40px; }
+            .icon-btn { width: 40px; height: 40px; }
+            .cheer-bubble { padding: 14px 18px; }
+            .avatar-grid { gap: 10px; padding: 15px 5px 25px 5px; }
+            .avatar-option { font-size: 26px; padding: 10px 14px; }
+            .action-btns { flex-direction: column; gap: 14px; margin-top: 30px; }
+            .btn { width: 100%; font-size: 16px; padding: 18px; }
+            .result-actions { grid-template-columns: 1fr; }
+            .btn-full { grid-column: span 1; }
+            .score-circle { width: 185px; height: 185px; font-size: 46px; }
+        }
+    </style>
+</head>
+<body id="main-body" class="theme-1">
+
+<div class="bg-orb"></div>
+<div class="bg-grid"></div>
+
+<div id="cheat-modal">
+    <div class="cheat-content">
+        <h1 style="color: var(--error-color);">🚨 رادار المراقبة الصامت</h1>
+        <p id="cheat-msg">تم رصد خروجك من شاشة التحدي وفقدان التركيز!</p>
+        <button type="button" onclick="document.getElementById('cheat-modal').style.display='none'" class="btn btn-outline" style="color:var(--error-color); border-color:var(--error-color); width:100%;">تمام، هركز جوه التحدي</button>
+    </div>
+</div>
+
+<div id="pause-modal">
+    <div class="cheat-content" style="border-color: var(--accent);">
+        <h1 style="color: var(--accent);">⏸️ إيقاف مؤقت آمن</h1>
+        <p id="pause-count-msg" style="color: var(--text-main); font-size: 18px; margin-bottom: 12px;"></p>
+        <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 28px;">خلي بالك: رادار المراقبة لسه شغال، ولو خرجت بره المتصفح هيتسجل عليك تحذير.</p>
+        <button type="button" onclick="togglePause()" class="btn btn-solid" style="width:100%;">▶️ استئناف التحدي</button>
+    </div>
+</div>
+
+<!-- ========================================================
+     🖨️ PRINT MASTER ENGINE V.MAX CONTAINER
+     ======================================================== -->
+<div id="print-container">
+    <div class="print-watermark">
+        <img src="https://lh3.googleusercontent.com/d/1BqwA44F0BAwWMSwBnBeDIkfkNgBEtif-" alt="Watermark">
+    </div>
+    <table class="print-table">
+        <thead class="print-thead">
+            <tr>
+                <td>
+                    <div class="header-content">
+                        <img src="https://lh3.googleusercontent.com/d/1BqwA44F0BAwWMSwBnBeDIkfkNgBEtif-" alt="Logo">
+                        <div><strong>Mr. Ayman Kamel</strong><span>English Language Educator</span></div>
+                    </div>
+                </td>
+            </tr>
+        </thead>
+        <tbody class="print-tbody">
+            <tr>
+                <td>
+                    <div class="exam-title-box">
+                        <h2 id="print-title-out">ELITE CHALLENGE - CODE: VOC-U6-97</h2>
+                        <div class="student-info-row">
+                            <div class="info-field name-field"><span class="info-label">Student Name:</span><div class="info-line" id="print-doc-student"></div></div>
+                            <div class="info-field score-field"><span class="info-label">Score:</span><div class="info-line" id="print-score-out">/ 97</div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="print-q-container" id="print-q-list"></div>
+
+                    <div class="omr-container">
+                        <div class="omr-title">OMR Bubble Sheet</div>
+                        <div class="omr-grid" id="omr-grid"></div>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+        <tfoot class="print-tfoot">
+            <tr>
+                <td>
+                    <div class="footer-content">
+                        <div>📞 01284749899</div>
+                        <div class="page-number"></div>
+                    </div>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="main-container" id="app-container">
+    
+    <header class="no-print">
+        <div class="top-bar-controls">
+            <div class="left-controls">
+                <div class="time-controls" id="timer-container" style="display: none;">
+                    <div class="timer-box" id="timer-box"><div class="time-dot"></div><span id="timer-text">--:--</span></div>
+                    <button type="button" class="icon-btn" id="btn-pause" onclick="togglePause()" title="إيقاف مؤقت">⏸️</button>
+                    <button type="button" class="icon-btn" id="btn-timer-view" onclick="toggleTimerView()" title="إخفاء الوقت">⏱️</button>
+                </div>
+            </div>
+            <div class="right-controls">
+                <div class="eye-care-controls" id="eye-care-container" style="display: none;">
+                    <button type="button" class="icon-btn" onclick="changeFontSize(2)" title="تكبير الخط">A+</button>
+                    <button type="button" class="icon-btn" onclick="changeFontSize(-2)" title="تصغير الخط">A-</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cheer-wrapper" id="cheer-wrapper">
+            <div class="cheer-bubble">
+                <div class="cheer-text">
+                    <div class="cheer-en" id="cheer-en"></div>
+                    <div class="cheer-separator"></div>
+                    <div class="cheer-ar" id="cheer-ar"></div>
+                </div>
+                <img src="https://lh3.googleusercontent.com/d/1BqwA44F0BAwWMSwBnBeDIkfkNgBEtif-" alt="Mr. Ayman Kamel">
+            </div>
+        </div>
+
+        <img src="https://lh3.googleusercontent.com/d/1BqwA44F0BAwWMSwBnBeDIkfkNgBEtif-" alt="Mr. Ayman Kamel Logo" onclick="triggerEasterEgg()">
+        <h1>Mr. Ayman Kamel</h1>
+        <p class="job-title">English Language Educator</p>
+        <p class="slogan" style="unicode-bidi: isolate; direction: ltr;">"Let's learn together!"</p>
+        <div class="vip-phone">📞 01284749899</div>
+    </header>
+
+    <div class="content-body no-print" id="start-body">
+        <div id="start-screen">
+            <div class="welcome-card">
+                <h3>🌟 خطوتك لنادي النخبة تبدأ دلوقتي!</h3>
+                <p>التحدي ده معمول مخصوص عشان يقيس تركيزك الحقيقي وقوة ملاحظتك في أدق التفاصيل تحت الضغط. ركّز في كل كلمة واثبت إنك قدها.<br><br>جاهز تدخل تحدي النخبة وتكسر الرقم القياسي؟</p>
+            </div>
+            
+            <h4 style="color: var(--text-main); font-weight: 800; margin-bottom: 15px; text-align: center;">اختار مستوى التحدي الزمني:</h4>
+            <div class="ta-grid">
+                <button type="button" class="btn ta-btn" onclick="setTimeAttack(20, this)">⚡ 20ث (أساطير)</button>
+                <button type="button" class="btn ta-btn" onclick="setTimeAttack(30, this)">🔥 30ث (محترفين)</button>
+                <button type="button" class="btn ta-btn" onclick="setTimeAttack(45, this)">⏳ 45ث (أبطال)</button>
+                <button type="button" class="btn ta-btn active" onclick="setTimeAttack(0, this)">🛑 كلاسيك (وقت مفتوح)</button>
+            </div>
+            
+            <h4 style="color: var(--text-main); font-weight: 800; margin-bottom: 15px; text-align: center;">اختار مفتاح العبور الخاص بيك:</h4>
+            <div class="avatar-grid">
+                <div class="avatar-option selected" onclick="selectAvatar(this, '💎')">💎</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🚀')">🚀</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '⚡')">⚡</div>
+                <div class="avatar-option" onclick="selectAvatar(this, '🏆')">🏆</div>
+            </div>
+            <div class="input-group">
+                <input type="text" id="studentName" placeholder="اكتب اسمك الثلاثي هنا عشان تبدأ..." autocomplete="off" onkeypress="if(event.key === 'Enter') startQuiz()">
+            </div>
+            <button type="button" class="btn btn-solid" style="width:100%" id="start-btn-action" onclick="startQuiz()">START ASSESSMENT ➔</button>
+        </div>
+
+        <div id="quiz-screen" style="display: none;">
+            <div class="hud-progress-wrapper">
+                <div class="hud-stats">
+                    <div class="hud-student"><div class="avatar-ring" id="hud-avatar">💎</div> <span id="hud-name">--</span></div>
+                    <div class="hud-counter" id="progress-count">Q: 1 / 97</div>
+                </div>
+                <div class="hud-bar-container">
+                    <div class="hud-bar-fill" id="energy-bar"><div class="hud-avatar-runner" id="hud-moving-avatar">💎</div></div>
+                </div>
+            </div>
+            <div class="station-card" id="q-box">
+                <div class="question-text">
+                    <div class="question-text-wrapper"><span id="question-text-content" style="display: block; width: 100%; direction: ltr; text-align: left;">--</span></div>
+                    <div class="tts-btn-container"><button type="button" class="icon-btn" style="border-color:var(--accent); color:var(--accent); background: var(--input-bg);" onclick="speakQuestion()" title="استمع للسؤال">🔊</button></div>
+                </div>
+                <div class="options-list" id="options-list" style="direction: ltr;"></div>
+            </div>
+            <div class="action-btns">
+                <button type="button" class="btn btn-solid" id="next-btn" onclick="nextQuestion()">NEXT ➔</button>
+                <button type="button" class="btn btn-solid" id="submit-btn" onclick="calculateScore()" style="display: none;">🚀 SUBMIT</button>
+                <button type="button" class="btn btn-prev" id="prev-btn" onclick="prevQuestion()" disabled>⬅ PREV</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" style="display: none;">
+        <div class="score-card no-print">
+            <div class="score-circle" id="score-percentage">0 / 0</div>
+            <div id="score-percent-text">Accuracy: 0%</div>
+            <div id="student-display-name"><span class="result-avatar" id="res-avatar">💎</span> <span id="res-name"></span></div>
+            <div class="scratch-container">
+                <div id="badge-award-box" class="badge-award">اخدش عشان تشوف رتبتك</div>
+                <canvas id="scratch-canvas"></canvas>
+            </div>
+            <p id="score-details" style="font-size: 16px; font-weight: 700; margin-top: 25px; color: var(--text-muted);"></p>
+        </div>
+
+        <div class="result-actions no-print">
+            <button type="button" class="btn btn-outline" onclick="printBlankExam()">🖨️ طباعة كاختبار ورقي</button>
+            <button type="button" class="btn btn-outline" onclick="printSmartNotes()">📥 مذكرة الأخطاء (شرح)</button>
+            
+            <button type="button" class="btn btn-solid btn-full" id="cert-btn" onclick="downloadCertificate()" style="display: none;">📜 استخراج شهادة النخبة</button>
+            <button type="button" class="btn btn-outline btn-whatsapp" onclick="shareToTeacherWhatsApp()">👨‍🏫 إرسال التقرير لمستر أيمن</button>
+            <button type="button" class="btn btn-outline btn-whatsapp" onclick="shareToParentWhatsApp()">👨‍👩‍👧 تقرير ولي الأمر</button>
+            <button type="button" class="btn btn-outline btn-full" style="color:var(--accent); border-color:var(--accent);" onclick="location.reload()">🔄 إعادة المحاولة</button>
+        </div>
+
+        <h3 class="no-print" style="text-align: right; color: var(--text-main); margin-top: 20px; border-bottom: 2px dashed rgba(96, 165, 250, 0.28); padding-bottom: 12px; font-weight: 900; margin-bottom: 25px;">📂 المراجعة اللحظية (Smart Revision):</h3>
+        
+        <div id="review-list" class="no-print"></div>
+    </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxps3pkSIfSFL8rwhCNMlNCEYkeL2ooxYo_6WgWRXHHL0hcY0owu-x0qRtZei0migOyxg/exec";
+const EXAM_TITLE = "ELITE CHALLENGE - CODE: VOC-U6-97";
+const EXAM_SCORE_TEXT = "/ 97";
+
+function tryVibrate(pattern) { if (navigator.vibrate) try { navigator.vibrate(pattern); } catch(e){} }
+
+/* 🔥 REFRESH PROTECTION 🔥 */
+window.addEventListener('beforeunload', function (e) {
+    const qs = document.getElementById('quiz-screen');
+    if (qs && qs.style.display === 'block' && !isSubmitting) {
+        e.preventDefault();
+        e.returnValue = ''; 
+    }
+});
+
+/* 🖨️ Print Master Engine Direct Modes */
+function preparePrintData() {
+    const titleOut = document.getElementById("print-title-out");
+    const scoreOut = document.getElementById("print-score-out");
+    if(titleOut) titleOut.innerText = EXAM_TITLE;
+    if(scoreOut) scoreOut.innerText = EXAM_SCORE_TEXT;
+}
+
+function printBlankExam() {
+    preparePrintData();
+    const scoreOut = document.getElementById("print-score-out");
+    const docStudent = document.getElementById("print-doc-student");
+    if(scoreOut) scoreOut.innerText = EXAM_SCORE_TEXT;
+    if(docStudent) docStudent.innerText = "";
+    document.body.classList.remove('print-notes-mode');
+    document.body.classList.add('print-blank-mode');
+    document.body.classList.add('omr-active'); 
+    window.print();
+    document.body.classList.remove('print-blank-mode');
+    document.body.classList.remove('omr-active');
+}
+
+function printSmartNotes() {
+    preparePrintData();
+    const scoreOut = document.getElementById("print-score-out");
+    const docStudent = document.getElementById("print-doc-student");
+    if(scoreOut) scoreOut.innerText = `${window.finalScore || 0} / ${quizData.length}`;
+    if(docStudent) docStudent.innerText = studentName;
+    document.body.classList.remove('print-blank-mode');
+    document.body.classList.remove('omr-active'); 
+    document.body.classList.add('print-notes-mode');
+    window.print();
+    document.body.classList.remove('print-notes-mode');
+}
+
+/* Audio & Init */
+let audioCtx = null;
+function initAudio() { try { if (!audioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; if(AudioContext) audioCtx = new AudioContext(); } if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); } catch(e) {} }
+function playTone(freq, type, duration) { try { initAudio(); if (!audioCtx) return; let osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type; osc.frequency.value = freq; gain.gain.setValueAtTime(0.05, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + duration); } catch(e) {} }
+function soundWrongTime() { tryVibrate([120, 60, 120]); playTone(150, 'sawtooth', 0.3); setTimeout(()=>playTone(100, 'sawtooth', 0.4), 200); }
+function soundBossWin() { tryVibrate([200, 100, 200, 100, 200]); [523, 659, 783, 1046, 1318].forEach((f,i)=> setTimeout(()=>playTone(f,'square',0.15), i*100)); }
+
+function speakQuestion() {
+    if ('speechSynthesis' in window) {
+        try {
+            window.speechSynthesis.cancel();
+            let text = quizData[currentQuestion].originalQ
+                .replace(/[\u0600-\u06FF]+/g, "")
+                .replace(/_+/g, " blank ")
+                .replace(/-{3,}/g, " blank ")
+                .replace(/\.{3,}/g, " blank ");
+            let msg = new SpeechSynthesisUtterance(text); msg.lang = 'en-US'; msg.rate = 0.85;
+            window.speechSynthesis.speak(msg);
+        } catch(e){}
+    }
+}
+
+function initScratchCard() {
+    try {
+        const container = document.getElementById("badge-award-box");
+        const canvas = document.getElementById("scratch-canvas");
+        if(!container || !canvas) return;
+        const ctx = canvas.getContext("2d");
+        canvas.width = container.offsetWidth; canvas.height = container.offsetHeight;
+        let currentAccent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#60A5FA';
+        ctx.fillStyle = '#050911'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = "bold 18px 'Cairo', sans-serif"; ctx.fillStyle = currentAccent;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText("🪄 اخدش هنا عشان تشوف رتبتك", canvas.width/2, canvas.height/2);
+        let isDrawing = false;
+        function scratch(e) {
+            if(!isDrawing) return; e.preventDefault();
+            let rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+            let clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+            let x = clientX - rect.left;
+            let y = clientY - rect.top;
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.beginPath(); ctx.arc(x, y, 35, 0, Math.PI*2); ctx.fill();
+        }
+        canvas.onmousedown = () => isDrawing = true; canvas.ontouchstart = () => isDrawing = true;
+        canvas.onmouseup = () => isDrawing = false; canvas.ontouchend = () => isDrawing = false;
+        canvas.onmousemove = scratch; canvas.ontouchmove = scratch;
+    } catch(e) {}
+}
+
+/* 🧠 15 Brand-New Exclusive Cheers */
+const cheers = [
+    {en: "Thinking outside the box!", ar: "دماغك شغالة برا الصندوق، شغل أبطال بجد!"},
+    {en: "Ahead of the curve every time!", ar: "إنت سابق الكل بخطوة، كمّل على نفس القوة!"},
+    {en: "Aether focus, crisp strikes!", ar: "تركيزك نقي وضرباتك كلها في نص الهدف!"},
+    {en: "Marathon stamina, sprint speed!", ar: "نفسك طويل وسرعتك جبارة، الله ينور عليك!"},
+    {en: "Zero wobble, pure clarity!", ar: "رايق ومركز ومافيش حرف بيفلت من عينك!"},
+    {en: "Every clue clicked instantly!", ar: "بتلقط المفتاح في ثانية وتقفل النقطة، عاش!"},
+    {en: "Flawless mindset in action!", ar: "عقلية الفوز باينة في كل خطوة بتاخدها!"},
+    {en: "Word-by-word domination!", ar: "سيطرة كاملة على الساحة، ولا غلطة توقفك!"},
+    {en: "Sharp instinct, steady hand!", ar: "إحساسك عالي وإيدك ثابتة، شغل ناس كبار!"},
+    {en: "Keep climbing that ladder!", ar: "درجة ورا درجة وطالع على القمة بثبات!"},
+    {en: "Built for deep concentration!", ar: "الضغط ده ملعبك وإنت أستاذ فيه، يا وحش!"},
+    {en: "Your streak is lighting up!", ar: "سلسلة النجاح شغالة ومنورة، أوعى تبطّأ!"},
+    {en: "High-tier precision right there!", ar: "أداء نادي الـ 1% حرفياً، استمر بنفس الحماس!"},
+    {en: "Eyes on the final crest!", ar: "المشوار الطويل هان خلاص، قربنا من الذهب!"},
+    {en: "Wrap this marathon like royalty!", ar: "اختم الماراثون ده بضربة ملكية وخذ تاجك!"}
+];
+let lastCheerIndex = -1; 
+function triggerTeacherCheer() {
+    const wrapper = document.getElementById("cheer-wrapper");
+    if(!wrapper) return;
+    let randomIndex; do { randomIndex = Math.floor(Math.random() * cheers.length); } while (randomIndex === lastCheerIndex); 
+    lastCheerIndex = randomIndex;
+    const enEl = document.getElementById("cheer-en");
+    const arEl = document.getElementById("cheer-ar");
+    if(enEl) enEl.innerText = cheers[randomIndex].en;
+    if(arEl) arEl.innerText = cheers[randomIndex].ar;
+    wrapper.classList.add("show"); setTimeout(() => { wrapper.classList.remove("show"); }, 3500);
+}
+
+/* 🦅 EASTER EGG (Logo 5 Clicks with Confetti zIndex 999999) */
+let logoClicks = 0, logoClickTimer;
+function triggerEasterEgg() {
+    logoClicks++; clearTimeout(logoClickTimer);
+    logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1500);
+    if(logoClicks >= 5) {
+        soundBossWin();
+        try {
+            let confColor = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#60A5FA';
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 300, spread: 150, origin: { y: 0.5 }, colors: ['#050911', confColor, '#EFF6FF'], zIndex: 999999 });
+            }
+        } catch(e){}
+        alert("💎 Aether Slate Theme Active (Masterpiece)! 💎"); 
+        logoClicks = 0; 
+    }
+}
+
+function changeFontSize(change) {
+    const root = document.documentElement;
+    let currentSize = parseInt(getComputedStyle(root).getPropertyValue('--q-font-size')) || 22;
+    let newSize = currentSize + change;
+    if(newSize >= 16 && newSize <= 30) root.style.setProperty('--q-font-size', newSize + 'px');
+}
+
+/* 🔥 EXACT DATA ARRAY - 97 Questions (Verbatim from Images 1-4) 🔥 */
+const rawData = [
+    { q: "1. To develop a new idea, we have to ---------- which means we need to try different ways than the traditional ones.", options: ["spill the beans", "hit the books", "think out of the box", "hold your horses"], answer: 2, rule: "Idiom: think out of the box (think creatively)", zatona: "تجربة طرق مختلفة عن التقليدية عشان نطور فكرة جديدة ده التعبير الاصطلاحي think out of the box (نفكّر برا الصندوق)." },
+    { q: "2. I decided to find a career to match my ------------------.", options: ["skirts", "skins", "skulls", "skills"], answer: 3, rule: "Vocabulary Context: career to match my skills", zatona: "وظيفة تناسب مهاراتي وقدراتي، وكلمة مهارات هي skills (باقي الكلمات: جيبات، جلود، جماجم)." },
+    { q: "3. When I have an important decision to ---------------, I always feel nervous.", options: ["make", "do", "get", "act"], answer: 0, rule: "Collocation: make a decision", zatona: "تعبير (يتخذ قراراً) متلازمة لفظية ثابتة بتاخد الفعل make: make a decision." },
+    { q: "4. There are a lot of ------------in this company, but we still need more", options: ["employers", "employs", "employees", "employment"], answer: 2, rule: "Word Form: employees (workers)", zatona: "فيه موظفين كتير في الشركة ولسه محتاجين أكتر، وكلمة موظفين هي employees (أما employers فأصحاب العمل)." },
+    { q: "5. To be ---------------, you must be good at your job.", options: ["employable", "employer", "employee", "employment"], answer: 0, rule: "Adjective Form: employable (suitable to be hired)", zatona: "بعد To be محتاجين صفة بمعنى (صالح للتوظيف ومؤهل لسوق العمل)، وهي employable." },
+    { q: "6. Most creatures have some ----------- features.", options: ["insulated", "comment", "complain", "common"], answer: 3, rule: "Collocation: common features (shared traits)", zatona: "معظم الكائنات عندها صفات أو سمات مشتركة، وكلمة مشتركة هي common." },
+    { q: "7. Academic qualifications and foreign languages are a sort of -------- skills.", options: ["computing", "hard", "soft", "personal"], answer: 1, rule: "Career Term: hard skills (measurable qualifications)", zatona: "المؤهلات الدراسية واللغات الأجنبية مهارات عملية قابلة للقياس اسمها hard skills (عكس المهارات الشخصية soft skills)." },
+    { q: "8. ----------------- of the new bridge will begin in the spring.", options: ["Destruction", "Collection", "Construction", "Prevention"], answer: 2, rule: "Noun Context: Construction of the new bridge", zatona: "بناء أو تشييد الكوبري الجديد هيبدأ في الربيع، وكلمة بناء هي Construction." },
+    { q: "9. Students found the lecture --------------- and boring.", options: ["exciting", "repetitive", "amazing", "impressive"], answer: 1, rule: "Parallel Context: repetitive and boring", zatona: "بما إن فيه كلمة boring (مملة)، الصفة السلبية المتناسقة معاها هي repetitive (مكرّرة ورتيبة)." },
+    { q: "10. Effective ---------------- leads to better problem-solving and outcomes.", options: ["collaboration", "resistance", "separation", "dissociation"], answer: 0, rule: "Noun Context: effective collaboration", zatona: "التعاون الفعّال بيؤدي لحل المشاكل ونتائج أحسن، وكلمة تعاون هي collaboration." },
+    { q: "11. A lack of ------------- literacy can limit access to online services and information.", options: ["original", "literal", "illegal", "digital"], answer: 3, rule: "Collocation: digital literacy", zatona: "الخدمات الإلكترونية (online services) مرتبطة بمحو الأمية الرقمية، واسمها digital literacy." },
+    { q: "12. Successful digital ------------- requires changes in culture as well as technology.", options: ["formation", "transformation", "mission", "impression"], answer: 1, rule: "Business Term: digital transformation", zatona: "التحوّل الرقمي الناجح مصطلح شهير اسمه digital transformation." },
+    { q: "13. Her books offer deep human ------------- into social relationships.", options: ["sight", "oversight", "site", "insight"], answer: 3, rule: "Collocation: insight into (deep understanding)", zatona: "بصيرة وفهم عميق للعلاقات الاجتماعية بتاخد الاسم insight متبوعاً بحرف الجر into." },
+    { q: "14. A positive -------------- helps overcome challenges.", options: ["mindset", "mind map", "mind business", "insight"], answer: 0, rule: "Collocation: a positive mindset", zatona: "العقلية الإيجابية اللي بتساعد على تخطي التحديات اسمها a positive mindset." },
+    { q: "15. Hard work and creativity help employees ------------- the career ladder.", options: ["jump", "run", "climb", "pick"], answer: 2, rule: "Idiom/Collocation: climb the career ladder", zatona: "التعبير الثابت بمعنى يتسلق السلم الوظيفي ويتدرج في المناصب هو climb the career ladder." },
+    { q: "16. Never be afraid to be creative and think ------------- the box when facing challenges.", options: ["beside", "outside", "inside", "next to"], answer: 1, rule: "Idiom: think outside the box", zatona: "التفكير الإبداعي خارج الصندوق تعبيره الثابت هو think outside the box." },
+    { q: "17. To -------- ahead of the curve, the university introduced AI tools into the curriculum.", options: ["leave", "stay", "make", "bring"], answer: 1, rule: "Idiom: stay ahead of the curve", zatona: "التعبير الاصطلاحي بمعنى تفضل سابق عصرك ومتفوق على غيرك هو stay ahead of the curve." },
+    { q: "18. Successful leaders show ------------- when dealing with challenges.", options: ["inability", "flexibility", "incapacity", "disability"], answer: 1, rule: "Noun Context: show flexibility", zatona: "القادة الناجحون بيظهروا مرونة في التعامل مع التحديات، وكلمة مرونة هي flexibility." },
+    { q: "19. Teachers with high ------------ intelligence understand students' feelings better.", options: ["emotional", "fictional", "irrational", "notional"], answer: 0, rule: "Collocation: emotional intelligence", zatona: "فهم مشاعر الطلاب مرتبط بالذكاء العاطفي، ومصطلحه الثابت هو emotional intelligence." },
+    { q: "20. Our understanding of the disease has --------- significantly thanks to modern technology.", options: ["dropped", "fallen", "delayed", "advanced"], answer: 3, rule: "Verb Context: understanding has advanced", zatona: "بفضل التكنولوجيا الحديثة، فهمنا للمرض اتطور وتقدم بشكل كبير، والفعل هو advanced." },
+    { q: "21. Our company uses ----------- software to analyze data. It's the latest version.", options: ["ancient", "outdated", "advanced", "irrelevant"], answer: 2, rule: "Adjective Context: advanced software", zatona: "بما إنه أحدث نسخة (the latest version)، يبقى برنامج متطور ومتقدم، وهي advanced." },
+    { q: "22. The new technology will allow scientists to measure air pollution levels with greater -----.", options: ["fluency", "accuracy", "deficiency", "inadequacy"], answer: 1, rule: "Collocation: measure with greater accuracy", zatona: "قياس مستويات تلوث الهواء بدقة أعلى بياخد كلمة accuracy (الدقة)." },
+    { q: "23. Many patients are ---------------- with autism after showing early symptoms.", options: ["diagnosed", "treated", "lived", "survived"], answer: 0, rule: "Medical Collocation: diagnosed with", zatona: "تشخيص المريض بمرض معين بعد ظهور الأعراض بياخد الفعل diagnosed مع حرف الجر with." },
+    { q: "24. His explanation was ----------------, leaving no room for doubt.", options: ["imperfect", "inaccurate", "imprecise", "flawless"], answer: 3, rule: "Adjective Meaning: flawless (without error)", zatona: "شرحه ما سابش أي مجال للشك يعني خالي من العيوب ومتقن تماماً، ومعناها flawless." },
+    { q: "25. ----------- response to your inquiry, I'm attaching some documents which explain what our company does.", options: ["To", "On", "In", "With"], answer: 2, rule: "Fixed Formal Phrase: In response to", zatona: "العبارة الرسمية الثابتة (رداً على استفسارك) بتبدأ بحرف الجر In: In response to." },
+    { q: "26. Choosing a ------------ -proof career can secure long-term opportunities.", options: ["nowadays", "future", "past", "present"], answer: 1, rule: "Compound Adjective: future-proof career", zatona: "وظيفة مضمونة ومؤمّنة للمستقبل مصطلح ثابت اسمه future-proof career." },
+    { q: "27. The fire provided much-needed ---------------- on the cold night.", options: ["warmth", "chilliness", "violence", "indifference"], answer: 0, rule: "Noun Context: warmth on a cold night", zatona: "النار في ليلة برد بتوفر الدفء المطلوب بشدة، وكلمة دفء هي warmth." },
+    { q: "28. She was overcome with ------------- and burst into tears when she heard the news.", options: ["movement", "motion", "promotion", "emotion"], answer: 3, rule: "Collocation: overcome with emotion", zatona: "غلبها التأثر والعاطفة فانفجرت في البكاء، وتعبير غلبته المشاعر هو overcome with emotion." },
+    { q: "29. There's a certain ------------- in watching a sunrise.", options: ["boredom", "monotony", "magic", "carelessness"], answer: 2, rule: "Noun Context: a certain magic", zatona: "فيه سحر وجمال خاص في مشاهدة شروق الشمس، والكلمة الإيجابية الوحيدة هي magic." },
+    { q: "30. Machines can ------------- human speech but not emotions.", options: ["decide", "imitate", "compare", "avoid"], answer: 1, rule: "Verb Meaning: imitate (copy/mimic)", zatona: "الآلات تقدر تقلّد كلام البشر لكن مش مشاعرهم، ومعنى يقلّد هو imitate." },
+    { q: "31. Before making a decision, we must ----------- all possible outcomes.", options: ["analyze", "advise", "realize", "devise"], answer: 0, rule: "Verb Context: analyze outcomes", zatona: "قبل اتخاذ القرار لازم نحلل كل النتائج الممكنة، وكلمة نحلل هي analyze." },
+    { q: "32. They were ----------- to find out who won the game. They say their team played so well.", options: ["furious", "indifferent", "unconcerned", "curious"], answer: 3, rule: "Adjective Context: curious to find out", zatona: "عندهم فضول وعايزين يعرفوا مين كسب الماتش، وكلمة فضولي هي curious." },
+    { q: "33. The escaped convict was ---------------- after a week on the run.", options: ["set free", "left", "captured", "released"], answer: 2, rule: "Verb Meaning: captured (caught/arrested)", zatona: "السجين الهربان تم القبض عليه بعد أسبوع من الهروب، ومعنى أُسر/قُبض عليه هو captured." },
+    { q: "34. Many families rely on a steady ------------ to cover living expenses.", options: ["income", "money", "cash", "currency"], answer: 0, rule: "Collocation: a steady income", zatona: "دخل ثابت ومستقر لتغطية مصاريف المعيشة متلازمة ثابتة اسمها a steady income." },
+    { q: "35. The ------------------ is responsible for providing a safe working environment.", options: ["employer", "employee", "worker", "staff"], answer: 0, rule: "Role Meaning: employer (boss/company owner)", zatona: "صاحب العمل هو المسؤول عن توفير بيئة عمل آمنة للموظفين، وكلمة صاحب عمل هي employer." },
+    { q: "36. She works hard to keep ------------ with the latest trends in technology.", options: ["off", "away", "up", "down"], answer: 2, rule: "Phrasal Verb: keep up with", zatona: "تعبير (يواكب ويجاري أحدث التطورات) هو الفعل المركب keep up with." },
+    { q: "37. She has a very ------------ nature, always pushing herself to be the best.", options: ["repetitive", "protective", "relative", "competitive"], answer: 3, rule: "Adjective Meaning: competitive nature", zatona: "دايماً بتضغط على نفسها عشان تكون الأفضل يعني طبيعتها تنافسية، وهي competitive." },
+    { q: "38. The manager asked his ------------- to take notes during the meeting.", options: ["accountant", "participant", "assistant", "applicant"], answer: 2, rule: "Job Role: assistant (takes notes for manager)", zatona: "المدير طلب من مساعده يكتب الملاحظات أثناء الاجتماع، وكلمة مساعد هي assistant." },
+    { q: "39. Good data ------------- ensures that information is accurate, accessible, and secure.", options: ["mismanagement", "management", "mistreatment", "violation"], answer: 1, rule: "Collocation: data management", zatona: "الإدارة الجيدة للبيانات بتضمن دقتها وأمانها، واسمها data management." },
+    { q: "40. When students show a ------------ of interest, I try to give them extra encouragement.", options: ["star", "stain", "stock", "spark"], answer: 3, rule: "Collocation: a spark of interest", zatona: "شرارة أو بادرة اهتمام عند الطلاب تعبيرها الثابت هو a spark of interest." },
+    { q: "41. She --------------- when she saw the breathtaking view.", options: ["respired", "breathed", "gasped", "inspired"], answer: 2, rule: "Verb Meaning: gasp (inhale suddenly in awe)", zatona: "شهقت من الانبهار والدهشة لما شافت المنظر الخلاب، والفعل بمعنى يشهق هو gasped." },
+    { q: "42. Children often find it easier to adapt ------------- changes in their routine.", options: ["in", "to", "with", "for"], answer: 1, rule: "Verb + Preposition: adapt to", zatona: "الفعل adapt بمعنى يتكيف ويتأقلم مع التغيرات بياخد حرف الجر to." },
+    { q: "43. Many people ---------------- the feeling of being part of a team after retirement.", options: ["dismiss", "mess", "press", "miss"], answer: 3, rule: "Verb Meaning: miss (feel the loss of)", zatona: "بعد التقاعد ناس كتير بتفتقد إحساس إنها جزء من فريق، ومعنى يفتقد هو miss." },
+    { q: "44. Mozart was famous for his ability to ---------------- symphonies.", options: ["compose", "impose", "decompose", "diagnose"], answer: 0, rule: "Verb Meaning: compose (write music)", zatona: "موتسارت كان مشهور بتأليف السيمفونيات الموسيقية، وفعل التأليف الموسيقي هو compose." },
+    { q: "45. She ---------- the recipe from the old cookbook.", options: ["gave", "left", "robbed", "copied"], answer: 3, rule: "Verb Context: copied the recipe from", zatona: "نسخت ونقلت الوصفة من كتاب الطبخ القديم، والفعل المناسب مع from هو copied." },
+    { q: "46. The ---------------- requires him to finish work by the end of the year.", options: ["extract", "contact", "contract", "abstract"], answer: 2, rule: "Noun Meaning: contract (legal agreement)", zatona: "العقد القانوني بيلزمه يخلّص الشغل قبل آخر السنة، وكلمة عقد عمل هي contract." },
+    { q: "47. The novel's plot ------------ shocked all the readers.", options: ["twist", "test", "request", "quest"], answer: 0, rule: "Literary Term: plot twist", zatona: "المفاجأة غير المتوقعة في أحداث الرواية اسمها plot twist." },
+    { q: "48. The new software update is ------------- to the system's security. It will make the system work efficiently.", options: ["insignificant", "critical", "useless", "harmful"], answer: 1, rule: "Adjective Meaning: critical (very important)", zatona: "التحديث الجديد بالغ الأهمية وحاسم لأمان النظام، ومعناها هنا critical." },
+    { q: "49. His skill, --------------- with hard work, led to great success.", options: ["contacted", "attached", "combined", "compared"], answer: 2, rule: "Collocation: combined with", zatona: "مهارته لما تجتمع وتمتزج مع العمل الجاد بتؤدي لنجاح عظيم، والصيغة هي combined with." },
+    { q: "50. Leaders need both knowledge and ---------------- to make the right decisions.", options: ["prejudice", "wisdom", "ignorance", "dishonesty"], answer: 1, rule: "Noun Context: knowledge and wisdom", zatona: "القادة محتاجين المعرفة والحكمة مع بعض عشان ياخدوا قرارات صح، وكلمة حكمة هي wisdom." },
+    { q: "51. Memories of childhood are a personal ---------------.", options: ["treasure", "torture", "torment", "deception"], answer: 0, rule: "Noun Meaning: a personal treasure", zatona: "ذكريات الطفولة كنز شخصي غالي، وكلمة كنز هي treasure." },
+    { q: "52. We woke up ---------- the sound of heavy rain on the roof, making us want to stay in bed.", options: ["for", "on", "at", "to"], answer: 3, rule: "Fixed Expression: wake up to the sound of", zatona: "صحينا على صوت المطر الغزير، والتعبير الثابت في الإنجليزي بياخد حرف الجر to: woke up to." },
+    { q: "53. The student -------------- a prize for achieving the highest marks in the competition.", options: ["gave", "awarded", "won", "granted"], answer: 2, rule: "Collocation: win a prize", zatona: "الطالب هو اللي فاز بالجائزة (معلوم مش مجهول)، فنستخدم won a prize." },
+    { q: "54. The company needs to ---------------- more workers to meet the growing demand.", options: ["fire", "hire", "tire", "dire"], answer: 1, rule: "Verb Meaning: hire (employ workers)", zatona: "الشركة محتاجة توظف عمال أكتر لتلبية الطلب المتزايد، وكلمة يوظّف هي hire." },
+    { q: "55. The actor's performance helped ---------------- the story to life on stage.", options: ["bring", "take", "change", "charge"], answer: 0, rule: "Idiom: bring a story to life", zatona: "التعبير الثابت بمعنى يبعث الحياة والواقعية في القصة هو bring the story to life." },
+    { q: "56. This charity is a well-known ---------------- that helps children.", options: ["store", "department", "market", "organization"], answer: 3, rule: "Noun Meaning: charity organization", zatona: "الجمعية الخيرية هي منظمة أو مؤسسة معروفة بتساعد الأطفال، وهي organization." },
+    { q: "57. His ---------------- for teaching inspires his students.", options: ["hatred", "resentment", "passion", "objection"], answer: 2, rule: "Collocation: passion for teaching", zatona: "شغفه وحبه الشديد للتدريس بيلهم طلابه، وكلمة شغف مع for هي passion." },
+    { q: "58. She gave a / an ---------- performance on stage and everyone liked it.", options: ["weak", "perfect", "terrible", "unimpressive"], answer: 1, rule: "Adjective Context: perfect performance", zatona: "الكل عجبهم الأداء على المسرح، والكلمة الإيجابية الوحيدة هي perfect." },
+    { q: "59. The team needs to improve its ------------- fitness.", options: ["physical", "daily", "weekly", "annual"], answer: 0, rule: "Collocation: physical fitness", zatona: "اللياقة البدنية للاعبين مصطلح ثابت اسمه physical fitness." },
+    { q: "60. A good night's sleep can ---------------- your energy.", options: ["store", "exhaust", "restore", "reclaim"], answer: 2, rule: "Collocation: restore energy", zatona: "النوم الكويس بالليل بيستعيد ويجدد طاقتك، والفعل الصح هو restore." },
+    { q: "61. The company plans to --------------- a new product next month.", options: ["reduce", "achieve", "introduce", "implement"], answer: 2, rule: "Business Collocation: introduce a new product", zatona: "طرح وتقديم منتج جديد في السوق بياخد الفعل introduce." },
+    { q: "62. My cousin is a ----------- expert in artificial intelligence. He's great!", options: ["reacting", "leading", "reaching", "failing"], answer: 1, rule: "Collocation: a leading expert", zatona: "خبير رائد وبارز في مجال الذكاء الاصطناعي اسمه a leading expert." },
+    { q: "63. The government supports ---------------- to boost the economy.", options: ["lecturing", "culturing", "venturing", "manufacturing"], answer: 3, rule: "Economic Term: manufacturing", zatona: "الحكومة بتدعم قطاع التصنيع لدفع الاقتصاد، وكلمة التصنيع هي manufacturing." },
+    { q: "64. The curtains perfectly ---------------- the colour of the walls.", options: ["join", "oppose", "match", "appeal"], answer: 2, rule: "Verb Meaning: match (go well with)", zatona: "الستائر متناسقة وماشية تمام مع لون الحوائط، والفعل بمعنى يتناسق مع هو match." },
+    { q: "65. Comedy is my favourite form of ----------------.", options: ["arrangement", "entertainment", "assignment", "attainment"], answer: 1, rule: "Noun Meaning: form of entertainment", zatona: "الكوميديا هي الشكل المفضل عندي من الترفيه والتسلية، وهي entertainment." },
+    { q: "66. Regular practice can -------------- your English skills.", options: ["improve", "worsen", "weaken", "approve"], answer: 0, rule: "Verb Meaning: improve skills", zatona: "الممارسة المنتظمة بتحسّن مهاراتك في الإنجليزي، والفعل هو improve (مش approve يوافق)." },
+    { q: "67. People are ------------- aware of the importance of healthy diets.", options: ["increase", "increased", "increasing", "increasingly"], answer: 3, rule: "Adverb Before Adjective: increasingly aware", zatona: "قبل الصفة aware محتاجين ظرف بمعنى (بشكل متزايد)، وهو increasingly." },
+    { q: "68. She is a confident speaker who always impresses her ----------------.", options: ["crew", "choir", "audience", "council"], answer: 2, rule: "Noun Context: speaker impresses audience", zatona: "المتحدث الواثق بيبهر جمهوره والمستمعين ليه، وكلمة جمهور هي audience." },
+    { q: "69. It was a / an -------- decision to start her own business. Everyone supported her.", options: ["cowardly", "brave", "unwise", "unacceptable"], answer: 1, rule: "Adjective Context: brave decision", zatona: "قرار شجاع وجريء الكل دعمها فيه، والصفة الإيجابية الوحيدة هنا هي brave." },
+    { q: "70. One of Tamer's hobbies was ------------- rare coins.", options: ["collecting", "connecting", "addicting", "attracting"], answer: 0, rule: "Hobby Collocation: collecting rare coins", zatona: "جمع العملات النادرة كهواية بياخد الفعل collecting." },
+    { q: "71. The dog ---------- around the neighborhood.", options: ["wondered", "wander", "wandered", "wondering"], answer: 2, rule: "Spelling/Tense: wandered (walked around)", zatona: "الكلب اتجول ومشي في الحي، والفعل بالماضي بحرف الـ a هو wandered (أما wondered فمعناها تساءل)." },
+    { q: "72. In a fast-changing world, it's important to stay ----------------.", options: ["adopted", "adopting", "comfortable", "adaptable"], answer: 3, rule: "Adjective Meaning: adaptable (able to adjust)", zatona: "في عالم بيتغير بسرعة لازم تكون مرن وقادر على التكيف، ومعناها adaptable." },
+    { q: "73. The speech was so powerful that it could move people -------------- tears.", options: ["in", "on", "to", "with"], answer: 2, rule: "Idiom: move someone to tears", zatona: "تعبير (يحرّك مشاعر الناس لدرجة البكاء) بياخد حرف الجر to: move people to tears." },
+    { q: "74. Many employees participated ---------------- the workshop.", options: ["on", "in", "at", "into"], answer: 1, rule: "Verb + Preposition: participate in", zatona: "الفعل participate بمعنى يشارك في ورشة عمل بياخد دايماً حرف الجر in." },
+    { q: "75. He shares his ideas ---------------- his team every week.", options: ["with", "to", "at", "on"], answer: 0, rule: "Verb + Preposition: share with", zatona: "يشارك أفكاره مع فريقه بياخد حرف الجر with: shares his ideas with." },
+    { q: "76. The stain finally --------------- after several washes.", options: ["appeared", "developed", "disappeared", "remained"], answer: 2, rule: "Verb Meaning: disappeared (vanished)", zatona: "البقعة اختفت أخيراً بعد عدة غسلات، ومعنى اختفت هو disappeared." },
+    { q: "77. Many ----------- people live independently and remain active.", options: ["orderly", "elderly", "brotherly", "fatherly"], answer: 1, rule: "Adjective Meaning: elderly (old people)", zatona: "كبار السن اللي بيعيشوا باستقلالية ونشاط بنوصفهم بـ elderly people." },
+    { q: "78. The -------------- installed new lighting throughout the building.", options: ["electrician", "optician", "academician", "mechanic"], answer: 0, rule: "Job Vocabulary: electrician", zatona: "الفني اللي بيركّب الإضاءة والكهرباء في المبنى هو الكهربائي electrician." },
+    { q: "79. Governments are investing in --------------- energy to reduce carbon emissions.", options: ["unclean", "polluting", "fossil", "green"], answer: 3, rule: "Environmental Term: green energy", zatona: "الطاقة النظيفة الصديقة للبيئة لتقليل الكربون اسمها green energy." },
+    { q: "80. Her ---------------- was trusted by all her colleagues.", options: ["misbehavior", "misjudgment", "judgment", "misconduct"], answer: 2, rule: "Noun Context: her judgment was trusted", zatona: "الزملاء كلهم بيثقوا في حكمها السليم وتقديرها للأمور، والكلمة الإيجابية الوحيدة هي judgment." },
+    { q: "81. This game requires high ---------------- concentration. You should be very smart.", options: ["physical", "mental", "manual", "normal"], answer: 1, rule: "Collocation: mental concentration", zatona: "اللعبة محتاجة ذكاء وتركيز ذهني عالي، وكلمة ذهني/عقلي هي mental." },
+    { q: "82. The phrase \"time is a thief\" is a common ----------------.", options: ["metaphor", "word", "question", "exclamation"], answer: 0, rule: "Literary Device: metaphor", zatona: "التشبيه البليغ أو الاستعارة (الوقت حرامي) من غير like أو as اسمها metaphor." },
+    { q: "83. The key was ----------------, so we couldn't enter the room.", options: ["lacked", "messed", "missed", "missing"], answer: 3, rule: "Adjective Meaning: missing (lost/cannot be found)", zatona: "المفتاح كان مفقود وضائع فما قدرناش ندخل الأوضة، والصفة هي missing." },
+    { q: "84. Creative problem- --------------- helped the team overcome the challenge.", options: ["boosting", "enhancing", "solving", "escalating"], answer: 2, rule: "Compound Noun: problem-solving", zatona: "مهارة حل المشكلات الإبداعي مصطلحها الثابت هو problem-solving." },
+    { q: "85. The village where my uncle lives is in a ---------- part of the mountains. It's hard to reach.", options: ["near", "remote", "nearby", "not far"], answer: 1, rule: "Adjective Meaning: remote (far away)", zatona: "مكان صعب الوصول إليه في الجبال يعني منطقة نائية وبعيدة، ومعناها remote." },
+    { q: "86. He didn't have enough ---------------- to lift the heavy box by himself.", options: ["weakness", "powerlessness", "feebleness", "strength"], answer: 3, rule: "Noun Context: enough strength to lift", zatona: "ما عندوش القوة الكافية يشيل الصندوق التقيل لوحده، وكلمة قوة هي strength." },
+    { q: "87. Students attended a ---------------- to develop leadership skills.", options: ["workshop", "work experience", "work permit", "workplace"], answer: 0, rule: "Noun Context: attend a workshop", zatona: "الطلاب حضروا ورشة عمل عشان يطوروا مهارات القيادة، وكلمة ورشة عمل هي workshop." },
+    { q: "88. The government aims to create jobs to employ more of the local ----------------.", options: ["crew", "employers", "workforce", "bosses"], answer: 2, rule: "Economic Noun: local workforce", zatona: "القوى العاملة المحلية اللي الحكومة بتوفر لها فرص عمل اسمها local workforce." },
+    { q: "89. There was widespread disbelief ---------------- the reported events.", options: ["of", "into", "in", "on"], answer: 2, rule: "Noun + Preposition: disbelief in", zatona: "عدم التصديق أو الشك في الأحداث المذكورة بياخد حرف الجر in: disbelief in." },
+    { q: "90. Students should be open ---------------- learning from their mistakes.", options: ["for", "about", "on", "to"], answer: 3, rule: "Adjective + Preposition: open to + V-ing", zatona: "منفتح على فكرة التعلم من أخطائه بتاخد حرف الجر to مع V-ing: open to learning." },
+    { q: "91. The body can react badly ---------------- certain foods.", options: ["on", "to", "at", "with"], answer: 1, rule: "Verb + Preposition: react to", zatona: "تفاعل الجسم مع أطعمة معينة بياخد حرف الجر to: react badly to." },
+    { q: "92. The police managed to capture the suspect. The synonym of 'capture' is --------------.", options: ["release", "arrest", "let go", "set free"], answer: 1, rule: "Synonym: capture = arrest", zatona: "مرادف يقبض على أو يأسر (capture) هو arrest (الباقي كله معناه يطلق سراح)." },
+    { q: "93. She was curious about ancient civilizations. The antonym of 'curious' is ------------.", options: ["uninterested", "inquisitive", "interested", "nosy"], answer: 0, rule: "Antonym: curious vs uninterested", zatona: "عكس فضولي ومهتم (curious) هو غير مهتم (uninterested)." },
+    { q: "94. Her performance was flawless, not a single error. The synonym of 'flawless' is ------------.", options: ["perfect", "imperfect", "erroneous", "defective"], answer: 0, rule: "Synonym: flawless = perfect", zatona: "مرادف خالٍ من العيوب (flawless) هو مثالي ومتقن (perfect)." },
+    { q: "95. Online courses provide the flexibility students need to balance work and study. The antonym of 'flexibility' is ----------------.", options: ["rigidity", "adaptability", "simplicity", "adjustability"], answer: 0, rule: "Antonym: flexibility vs rigidity", zatona: "عكس المرونة (flexibility) هو الصلابة والجمود (rigidity)." },
+    { q: "96. He imitated his favourite comedian. The synonym of 'imitated' is --------------.", options: ["invented", "mimicked", "created", "innovated"], answer: 1, rule: "Synonym: imitate = mimic", zatona: "مرادف يقلّد أو يحاكي (imitated) هو mimicked." },
+    { q: "97. He greeted us with genuine warmth and kindness. The synonym of 'warmth' is ------------.", options: ["friendliness", "indifference", "cruelty", "coldness"], answer: 0, rule: "Synonym: warmth = friendliness", zatona: "مرادف الدفء والترحاب الحقيقي (warmth) هو الودّ واللطف (friendliness)." }
+];
+
+let typeInterval = null;
+let timeAttackLevel = 0;
+let isTimeAttack = false;
+
+function setTimeAttack(level, el) {
+    timeAttackLevel = level;
+    isTimeAttack = (level > 0);
+    document.querySelectorAll('.ta-btn').forEach(btn => btn.classList.remove('active'));
+    if(el) el.classList.add('active');
+}
+
+let quizData = [];
+let currentQuestion = 0, userAnswers = {}, studentName = "", selectedAvatar = '💎';
+let totalSeconds = 97 * 240, qTimeLeft = 15, timerInterval = null;
+let isSubmitting = false; 
+let pauseCount = 0, isPaused = false; 
+let cheatWarningsCount = 0;
+
+/* 🛡️ Silent Radar (Active even during Pause) */
+document.addEventListener("visibilitychange", () => {
+    const quizScreen = document.getElementById("quiz-screen");
+    if (document.hidden && quizScreen && quizScreen.style.display === "block" && !isSubmitting) {
+        cheatWarningsCount++;
+        soundWrongTime();
+        if (cheatWarningsCount > 3) {
+            alert("🚨 رادار المراقبة: تم سحب ورقة التقييم إجبارياً لتكرار الخروج من الشاشة!");
+            calculateScore(); 
+        } else {
+            const msgEl = document.getElementById('cheat-msg');
+            if(msgEl) msgEl.innerText = `خلي بالك! رادار المراقبة لقط خروجك من شاشة التحدي.\nده التحذير رقم (${cheatWarningsCount} من 3).\nفي المرة الرابعة الورقة هتتسحب منك تلقائي!`;
+            const modalEl = document.getElementById('cheat-modal');
+            if(modalEl) modalEl.style.display = 'flex';
+        }
+    }
+});
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => { if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J')) || (e.ctrlKey && e.key === 'U') || (e.ctrlKey && (e.key === 'c' || e.key === 'v' || e.key === 'x'))) e.preventDefault(); });
+document.addEventListener('copy', e => e.preventDefault()); 
+document.addEventListener('paste', e => e.preventDefault()); 
+document.addEventListener('cut', e => e.preventDefault());
+
+function shuffleArray(array) { 
+    for (let i = array.length - 1; i > 0; i--) { 
+        const j = Math.floor(Math.random() * (i + 1)); 
+        [array[i], array[j]] = [array[j], array[i]]; 
+    } 
+}
+
+function initQuizData() {
+    if (!rawData || rawData.length === 0) return;
+    let tempArray = JSON.parse(JSON.stringify(rawData));
+    shuffleArray(tempArray); 
+    quizData = tempArray.map((item, index) => {
+        let correctText = item.options[item.answer];
+        shuffleArray(item.options);
+        return { 
+            rule: item.rule || "Vocabulary Rule", 
+            originalQ: item.q, 
+            q: `${index + 1}. ` + item.q.replace(/^\d+\.\s*/, ''), 
+            options: item.options, 
+            answer: item.options.indexOf(correctText),
+            correctText: correctText,
+            zatona: item.zatona || item.rule
+        };
+    });
+}
+
+function updateChromaShift() {
+    let themesCount = 5;
+    let itemsPerTheme = Math.ceil(quizData.length / themesCount);
+    let levelIndex = Math.floor(currentQuestion / itemsPerTheme); 
+    if(levelIndex > 4) levelIndex = 4;
+    document.body.className = `theme-${levelIndex + 1}`;
+}
+
+function selectAvatar(el, avatar) { 
+    document.querySelectorAll('.avatar-option').forEach(o => o.classList.remove('selected')); 
+    if(el) el.classList.add('selected'); 
+    selectedAvatar = avatar; 
+}
+
+function toggleTimerView() { 
+    const timerText = document.getElementById("timer-text");
+    if(timerText) timerText.classList.toggle("hidden-timer"); 
+}
+
+function startQuiz() {
+    try {
+        const nameInput = document.getElementById("studentName");
+        const input = nameInput ? nameInput.value.trim() : "";
+        if (!input) { 
+            alert("لازم تكتب اسمك الثلاثي الأول عشان تبدأ التحدي!"); 
+            if(nameInput) nameInput.focus();
+            return; 
+        }
+        studentName = input; 
+        initAudio();
+        initQuizData(); 
+        
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const timerContainer = document.getElementById("timer-container");
+        const eyeContainer = document.getElementById("eye-care-container");
+
+        if(startScreen) startScreen.style.display = "none";
+        if(quizScreen) quizScreen.style.display = "block";
+        if(timerContainer) timerContainer.style.display = "flex";
+        if(eyeContainer) eyeContainer.style.display = "flex";
+        
+        const hudAvatar = document.getElementById("hud-avatar");
+        const hudName = document.getElementById("hud-name");
+        const hudMovingAvatar = document.getElementById("hud-moving-avatar");
+        const printDocStudent = document.getElementById("print-doc-student");
+        const resAvatar = document.getElementById("res-avatar");
+
+        if(hudAvatar) hudAvatar.innerText = selectedAvatar;
+        if(hudName) hudName.innerText = studentName;
+        if(hudMovingAvatar) hudMovingAvatar.innerText = selectedAvatar;
+        if(printDocStudent) printDocStudent.innerText = studentName;
+        if(resAvatar) resAvatar.innerText = selectedAvatar;
+
+        totalSeconds = quizData.length * 240; 
+        if (!isTimeAttack) {
+            let m = Math.floor(totalSeconds / 60), s = totalSeconds % 60;
+            const timerText = document.getElementById("timer-text");
+            if(timerText) timerText.innerText = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+        }
+
+        loadQuestion();
+    } catch (error) { console.error(error); }
+}
+
+function loadQuestion() {
+    if (typeInterval) clearInterval(typeInterval);
+    if (timerInterval) clearInterval(timerInterval);
+    updateChromaShift();
+    
+    if(isTimeAttack) { 
+        qTimeLeft = timeAttackLevel; 
+        const timerBox = document.getElementById("timer-box");
+        const timerText = document.getElementById("timer-text");
+        if(timerBox) timerBox.classList.remove("danger"); 
+        if(timerText) timerText.innerText = `00:${qTimeLeft < 10 ? '0' + qTimeLeft : qTimeLeft}`; 
+    }
+
+    const item = quizData[currentQuestion];
+    const optionsList = document.getElementById("options-list");
+    
+    if(optionsList) {
+        optionsList.innerHTML = "";
+        item.options.forEach((opt, oIndex) => {
+            const div = document.createElement("div"); 
+            div.className = "option-item";
+            if (userAnswers[currentQuestion] === oIndex) div.classList.add("selected");
+            const letter = String.fromCharCode(65 + oIndex);
+            const letterDiv = document.createElement("div");
+            letterDiv.className = "opt-letter";
+            letterDiv.innerText = letter;
+            const textDiv = document.createElement("div");
+            textDiv.className = "opt-text";
+            textDiv.style.direction = "ltr";
+            textDiv.innerText = opt;
+            div.appendChild(letterDiv);
+            div.appendChild(textDiv);
+            div.onclick = () => selectOption(oIndex);
+            optionsList.appendChild(div);
+        });
+    }
+
+    const qTextContent = document.getElementById("question-text-content");
+    if(qTextContent) qTextContent.innerText = item.q;
+
+    const progCount = document.getElementById("progress-count");
+    if(progCount) progCount.innerText = `Q: ${currentQuestion + 1} / ${quizData.length}`;
+    
+    let percentProgress = Math.round(((currentQuestion + 1) / quizData.length) * 100);
+    const energyBar = document.getElementById("energy-bar");
+    if(energyBar) energyBar.style.width = `${percentProgress}%`;
+
+    const prevBtn = document.getElementById("prev-btn");
+    if(prevBtn) {
+        prevBtn.disabled = currentQuestion === 0;
+        if(isTimeAttack) prevBtn.style.display = "none";
+    }
+
+    const nextBtn = document.getElementById("next-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    if(nextBtn) nextBtn.style.display = (currentQuestion === quizData.length - 1) ? "none" : "inline-flex";
+    if(submitBtn) submitBtn.style.display = (currentQuestion === quizData.length - 1) ? "inline-flex" : "none";
+    
+    startTimer();
+}
+
+function selectOption(oIndex) { 
+    userAnswers[currentQuestion] = oIndex; 
+    const optionsList = document.getElementById("options-list"); 
+    if(optionsList) {
+        Array.from(optionsList.children).forEach((child, i) => { 
+            if(i === oIndex) child.classList.add("selected"); 
+            else child.classList.remove("selected"); 
+        }); 
+    }
+}
+
+function nextQuestion(force = false) {
+    if (!force && userAnswers[currentQuestion] === undefined) { 
+        alert("لازم تختار إجابة الأول عشان تكمل يا بطل!"); 
+        return; 
+    }
+    if (currentQuestion < quizData.length - 1) { 
+        currentQuestion++; 
+        if (currentQuestion % 4 === 0 && currentQuestion !== 0) triggerTeacherCheer(); 
+        loadQuestion(); 
+    }
+}
+
+function prevQuestion() { 
+    if (currentQuestion > 0) { 
+        currentQuestion--; 
+        loadQuestion(); 
+    } 
+}
+
+function togglePause() {
+    const pauseModal = document.getElementById('pause-modal');
+    if (isPaused) { 
+        isPaused = false; 
+        if(pauseModal) pauseModal.style.display = 'none'; 
+        startTimer(); 
+    } else {
+        if (pauseCount >= 3) { 
+            alert("خلاص استخدمت كل محاولات الإيقاف المؤقت (3 من 3)!"); 
+            return; 
+        }
+        isPaused = true; 
+        pauseCount++; 
+        if(timerInterval) clearInterval(timerInterval);
+        
+        const pauseMsg = document.getElementById('pause-count-msg');
+        if(pauseMsg) pauseMsg.innerText = `استخدمت (${pauseCount} من 3) محاولات الإيقاف المؤقت.`;
+        if(pauseModal) pauseModal.style.display = 'flex';
+    }
+}
+
+function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+        if (isPaused) return;
+        if(isTimeAttack) {
+            qTimeLeft--;
+            const timerText = document.getElementById("timer-text");
+            const timerBox = document.getElementById("timer-box");
+            if(timerText) timerText.innerText = `00:${qTimeLeft < 10 ? '0' + qTimeLeft : qTimeLeft}`;
+            if (qTimeLeft <= 5 && qTimeLeft > 0) {
+                if(timerBox) timerBox.classList.add("danger");
+                if(qTimeLeft === 5) soundWrongTime();
+                const appContainer = document.getElementById("app-container");
+                if(appContainer) {
+                    appContainer.classList.add("shake-active");
+                    setTimeout(()=> appContainer.classList.remove("shake-active"), 400);
+                }
+            } else if (qTimeLeft > 5) { 
+                if(timerBox) timerBox.classList.remove("danger"); 
+            }
+            if (qTimeLeft <= 0) { 
+                soundWrongTime();
+                if(userAnswers[currentQuestion] === undefined) { userAnswers[currentQuestion] = -1; } 
+                if(currentQuestion < quizData.length - 1) { nextQuestion(true); } 
+                else { calculateScore(); } 
+            }
+        } else {
+            totalSeconds--;
+            let m = Math.floor(totalSeconds / 60), s = totalSeconds % 60;
+            const timerText = document.getElementById("timer-text");
+            const timerBox = document.getElementById("timer-box");
+            if(timerText) timerText.innerText = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+            if (totalSeconds <= 300) { 
+                if(timerBox) timerBox.classList.add("danger"); 
+                if(totalSeconds === 300) soundWrongTime();
+                if(totalSeconds % 2 === 0 && timerBox) { 
+                    timerBox.classList.add("shake-active"); 
+                    setTimeout(()=> timerBox.classList.remove("shake-active"), 400); 
+                } 
+            } else { 
+                if(timerBox) timerBox.classList.remove("danger"); 
+            }
+            if (totalSeconds <= 0) { 
+                if(timerInterval) clearInterval(timerInterval); 
+                soundWrongTime();
+                calculateScore(); 
+            }
+        }
+    }, 1000);
+}
+
+function escapeHTML(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function calculateScore() {
+    if(isSubmitting) return; 
+    isSubmitting = true;
+    try {
+        if (timerInterval) clearInterval(timerInterval);
+        
+        const startBody = document.getElementById("start-body");
+        const timerContainer = document.getElementById("timer-container");
+        const eyeContainer = document.getElementById("eye-care-container");
+        const resultScreen = document.getElementById("result-screen");
+
+        if(startBody) startBody.style.display = "none";
+        if(timerContainer) timerContainer.style.display = "none";
+        if(eyeContainer) eyeContainer.style.display = "none";
+        if(resultScreen) resultScreen.style.display = "block";
+        window.scroll({ top: 0, left: 0 });
+
+        let score = 0; 
+        const reviewList = document.getElementById("review-list"); 
+        if(reviewList) reviewList.innerHTML = "";
+        
+        let printQList = document.getElementById("print-q-list"); 
+        if(printQList) printQList.innerHTML = "";
+        
+        let omrGrid = document.getElementById("omr-grid"); 
+        if(omrGrid) omrGrid.innerHTML = "";
+
+        let wrongAnswersHTML = ""; 
+        let ruleMistakes = {};
+
+        quizData.forEach((item, index) => {
+            let userOptText = "لم يتم الحل ❌"; 
+            let emailUserOptText = "Not answered ❌";
+            if (userAnswers[index] !== undefined && userAnswers[index] !== -1) { 
+                userOptText = item.options[userAnswers[index]]; 
+                emailUserOptText = item.options[userAnswers[index]]; 
+            }
+            const correctOpt = item.correctText || item.options[item.answer];
+            const isCorrect = (userAnswers[index] !== undefined && userAnswers[index] !== -1) && (item.options[userAnswers[index]] === correctOpt);
+            
+            if (isCorrect) { score++; } 
+            else { ruleMistakes[item.rule] = (ruleMistakes[item.rule] || 0) + 1; }
+
+            if (!isCorrect) {
+                wrongAnswersHTML += `<div style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 2px solid rgba(251, 113, 133, 0.2);">
+                    <div style="direction: ltr; text-align: left; font-weight: bold; color: #60A5FA; margin-bottom: 8px; font-size: 16px;">Q: ${escapeHTML(item.originalQ)}</div>
+                    <div style="direction: ltr; text-align: left; color: #FB7185; font-size: 15px; margin-bottom: 4px;">❌ Student's Answer: ${escapeHTML(emailUserOptText)}</div>
+                    <div style="direction: ltr; text-align: left; color: #10B981; font-size: 15px; margin-bottom: 10px;">✅ Correct Answer: ${escapeHTML(correctOpt)}</div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 12px; border-radius: 6px; border-left: 4px solid #60A5FA;">
+                        <div style="direction: ltr; text-align: left; color: #94A3B8; font-family: 'Outfit'; font-size: 14px; margin-bottom: 8px;">💡 Explanation: ${escapeHTML(item.rule)}</div>
+                        <div style="width: 100%; height: 1px; background: rgba(255,255,255,0.05); border-bottom: 1px dashed rgba(96, 165, 250, 0.2); margin: 8px 0;"></div>
+                        <div style="direction: rtl; text-align: right; color: #FFF; font-family: 'Cairo'; font-size: 14px; font-weight: bold; margin-top: 8px;">✨ الزتونة: ${escapeHTML(item.zatona)}</div>
+                    </div>
+                </div>`;
+            }
+
+            /* Print Master Engine Data Injection */
+            let printOptionsHTML = '<div class="print-options-grid">';
+            item.options.forEach((opt, idx) => {
+                let isCorrectOptClass = (opt === correctOpt) ? 'is-correct-opt' : '';
+                printOptionsHTML += `<div class="print-opt-item ${isCorrectOptClass}"><div class="print-opt-letter">${String.fromCharCode(65 + idx)}</div><div class="print-opt-text">${escapeHTML(opt)}</div></div>`;
+            });
+            printOptionsHTML += '</div>';
+
+            let printItemHTML = `
+                <div class="print-q-item ${isCorrect ? 'ans-correct' : 'ans-wrong'}">
+                    <div class="print-q-text">${escapeHTML(item.q)}</div>
+                    ${printOptionsHTML}
+                    <div class="print-rule-box">💡 الزتونة: ${escapeHTML(item.zatona)}</div>
+                </div>
+            `;
+            if(printQList) printQList.innerHTML += printItemHTML;
+
+            let omrRowHTML = `<div class="omr-row"><div class="omr-q-num">${index + 1}.</div><div class="omr-bubbles">`;
+            for(let b=0; b<4; b++){
+                omrRowHTML += `<div class="omr-bubble">${String.fromCharCode(65 + b)}</div>`;
+            }
+            omrRowHTML += `</div></div>`;
+            if(omrGrid) omrGrid.innerHTML += omrRowHTML;
+
+            const div = document.createElement("div");
+            div.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+            div.innerHTML = `
+                <div style="font-weight:800; font-size:16px; margin-bottom:8px; direction: ltr; color: var(--text-main);">${escapeHTML(item.q)}</div>
+                <div class="ui-ans-box">
+                    <div style="direction: rtl; color: var(--text-muted);">إجابتك: <div style="color:${isCorrect?'var(--success-color)':'var(--error-color)'}; direction: ltr; display: inline-block; font-weight: 800;">${escapeHTML(userOptText)}</div></div>
+                    ${!isCorrect ? `<div style="color:var(--success-color); font-weight:800; margin-top:4px; direction: rtl;">الإجابة الصحيحة: <div style="direction: ltr; display: inline-block;">${escapeHTML(correctOpt)}</div></div>` : ''}
+                </div>
+                <div class="explanation-box">
+                    <div style="direction: ltr; text-align: left; color: var(--text-muted); font-family: 'Outfit'; font-size: 16px; font-weight: 600; line-height: 1.6;">💡 Explanation: ${escapeHTML(item.rule)}</div>
+                    <div style="width: 100%; height: 1px; background: rgba(255,255,255,0.06); border-bottom: 1px dashed rgba(255,255,255,0.12); margin: 4px 0;"></div>
+                    <div style="direction: rtl; text-align: right; color: #FFF; font-weight: 700; font-size: 16px; line-height: 1.7;">✨ الزتونة: ${escapeHTML(item.zatona)}</div>
+                </div>
+            `;
+            if(reviewList) reviewList.appendChild(div);
+        });
+
+        const percent = Math.round((score / quizData.length) * 100);
+        window.finalScore = score; 
+        window.finalPercent = percent;
+
+        let weakestRule = "لا يوجد أخطاء 🏆"; 
+        let maxMistakes = 0;
+        for (let r in ruleMistakes) { 
+            if (ruleMistakes[r] > maxMistakes) { 
+                maxMistakes = ruleMistakes[r]; 
+                weakestRule = r; 
+            } 
+        }
+        if(wrongAnswersHTML === "") wrongAnswersHTML = "الطالب قفل التقييم بامتياز! مفيش ولا غلطة 🏆";
+
+        document.body.className = "theme-1"; 
+        
+        const resName = document.getElementById("res-name");
+        const printScoreOut = document.getElementById("print-score-out");
+        const scorePercentage = document.getElementById("score-percentage");
+        const scorePercentText = document.getElementById("score-percent-text");
+        const scoreDetails = document.getElementById("score-details");
+        const badgeAwardBox = document.getElementById("badge-award-box");
+        const certBtn = document.getElementById("cert-btn");
+
+        if(resName) resName.innerText = studentName;
+        if(printScoreOut) printScoreOut.innerText = `${score} / ${quizData.length}`;
+        if(scorePercentage) scorePercentage.innerText = `${score} / ${quizData.length}`;
+        if(scorePercentText) scorePercentText.innerText = `Accuracy: ${percent}%`;
+        
+        let modTxt = isTimeAttack ? " (Time Attack 🔥)" : "";
+        if(scoreDetails) scoreDetails.innerText = `عاش يا بطل! تم تسليم التحدي بنجاح ${modTxt}`;
+
+        let badge = percent >= 90 ? "👑 النخبة (Elite)" : percent >= 75 ? "🔥 أداء متميز (Pro)" : "🌱 محاولة مبشرة (Challenger)";
+        if(badgeAwardBox) badgeAwardBox.innerText = badge;
+        
+        if (percent >= 80 && certBtn) certBtn.style.display = "inline-flex";
+
+        try { soundBossWin(); } catch(e){}
+        try { setTimeout(() => initScratchCard(), 60); } catch(e){}
+        try { 
+            let confColor = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#60A5FA'; 
+            if (percent >= 80 && typeof confetti === 'function') {
+                confetti({ particleCount: 300, spread: 150, origin: { y: 0.6 }, colors: ['#050911', confColor, '#EFF6FF'], zIndex: 999999 }); 
+            }
+        } catch(e){}
+
+        try {
+            let usedTime = isTimeAttack ? "Time Attack" : ((quizData.length * 240) - totalSeconds) + "s";
+            let payload = new URLSearchParams({ 
+                examName: EXAM_TITLE, 
+                studentName: studentName, 
+                score: `${score} / ${quizData.length}`, 
+                percentage: percent, 
+                date: new Date().toLocaleString('en-GB'), 
+                timeSpent: usedTime, 
+                wrongAnswers: wrongAnswersHTML, 
+                cheatWarnings: cheatWarningsCount, 
+                weakestRule: weakestRule 
+            });
+            fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: payload }).catch(err => {});
+        } catch(e){}
+
+    } catch(e) { 
+        console.error("Score calculation error: ", e);
+        const qs = document.getElementById("quiz-screen");
+        const rs = document.getElementById("result-screen");
+        if(qs) qs.style.display = "none";
+        if(rs) rs.style.display = "block";
+        document.getElementById("score-percentage").innerText = "تم التسليم";
+        document.getElementById("score-details").innerText = "تم حفظ التقييم بنجاح.";
+    }
+}
+
+function shareToParentWhatsApp() { 
+    let txt = `👨‍👩‍👧 تقرير أداء - التحدي الأكبر\n👤 الطالب: ${studentName}\n📊 النسبة: ${window.finalPercent}%\n✨ تحت إشراف مستر أيمن كامل.`; 
+    window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank'); 
+}
+function shareToTeacherWhatsApp() { 
+    let txt = `👨‍🏫 تقرير تسليم - التحدي الأكبر\n👤 الطالب: ${studentName}\n🎯 الدرجة: ${window.finalScore} / ${quizData.length}\n📊 النسبة: ${window.finalPercent}%`; 
+    window.open(`https://wa.me/201284749899?text=${encodeURIComponent(txt)}`, '_blank'); 
+}
+
+function downloadCertificate() {
+    try {
+        const canvas = document.createElement('canvas'); 
+        canvas.width = 1000; 
+        canvas.height = 700; 
+        const ctx = canvas.getContext('2d');
+        let accent = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#60A5FA';
+        
+        ctx.fillStyle = '#050911'; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.save(); 
+        ctx.translate(canvas.width / 2, canvas.height / 2); 
+        ctx.rotate(-Math.PI / 6); 
+        ctx.globalAlpha = 0.04; 
+        ctx.font = "bold 110px 'Outfit'"; 
+        ctx.fillStyle = accent; 
+        ctx.textAlign = "center"; 
+        ctx.textBaseline = "middle"; 
+        ctx.fillText("MR. AYMAN KAMEL", 0, -60); 
+        ctx.fillText("ELITE MASTERY", 0, 70); 
+        ctx.restore();
+        
+        ctx.strokeStyle = accent; 
+        ctx.lineWidth = 10; 
+        ctx.strokeRect(30, 30, canvas.width - 60, canvas.height - 60); 
+        ctx.globalAlpha = 0.25; 
+        ctx.lineWidth = 3; 
+        ctx.strokeRect(42, 42, canvas.width - 84, canvas.height - 84); 
+        ctx.globalAlpha = 1.0;
+        
+        ctx.textAlign = "center"; 
+        ctx.fillStyle = accent; 
+        ctx.font = "bold 45px 'Outfit'"; 
+        ctx.fillText("✨ Certificate of Ultimate Mastery ✨", canvas.width / 2, 120);
+        
+        ctx.fillStyle = "#94A3B8"; 
+        ctx.font = "30px 'Outfit'"; 
+        ctx.fillText("This prestigious document is awarded to the elite student:", canvas.width / 2, 220);
+        
+        ctx.fillStyle = "#EFF6FF"; 
+        ctx.font = "bold 65px 'Cairo'"; 
+        ctx.fillText(studentName, canvas.width / 2, 320);
+        
+        ctx.fillStyle = "#94A3B8"; 
+        ctx.font = "25px 'Outfit'"; 
+        ctx.fillText(`For successfully decoding the "Elite Challenge" with an accuracy of`, canvas.width / 2, 420);
+        
+        ctx.fillStyle = "#10B981"; 
+        ctx.font = "bold 55px 'Outfit'"; 
+        ctx.fillText(`${window.finalScore} / ${quizData.length}  (${window.finalPercent}%)`, canvas.width / 2, 500);
+        
+        ctx.fillStyle = accent; 
+        ctx.font = "22px 'Outfit'"; 
+        ctx.fillText("System Architect: Mr. Ayman Kamel", canvas.width / 2, 600);
+        
+        let d = new Date(); 
+        ctx.font = "18px 'Outfit'"; 
+        ctx.fillText("Issue Date: " + d.toLocaleDateString('en-GB'), canvas.width / 2, 640);
+        
+        ctx.globalAlpha = 0.6; 
+        ctx.textAlign = "left"; 
+        ctx.font = "16px 'Outfit'"; 
+        ctx.fillText("ID: ATH-" + d.getFullYear() + "-" + Math.floor(Math.random()*90000+10000), 55, 655); 
+        ctx.globalAlpha = 1.0;
+        
+        const link = document.createElement('a'); 
+        link.download = `Elite_Mastery_${studentName}.png`; 
+        link.href = canvas.toDataURL('image/png'); 
+        link.click();
+    } catch(e){}
+}
+</script>
+</body>
+</html>
